@@ -50,6 +50,26 @@ body{background:#050817}#desk{display:none}
 @media(max-width:900px){#novaDeck{grid-template-columns:62px minmax(160px,1fr) minmax(235px,38vw);gap:8px;padding:9px}.nd-brand{justify-content:center;font-size:0}.nd-brand>div:last-child{display:none}.nd-nav{justify-content:center;padding:12px 4px}.nd-nav span:last-child,.nd-sidefoot{display:none}.nd-stage{height:76vh}.nd-avatar{width:85%}.nd-chat{min-height:190px;padding:12px}.nd-right{padding-top:36px}}
 @media(max-width:620px){#novaDeck{grid-template-columns:48px minmax(0,1fr);gap:6px;padding:7px}.nd-right{display:none}.nd-stage{height:78vh}.nd-avatar{width:94%;height:84%}.nd-topline{font-size:9px}.nd-caption{left:2%;right:2%;font-size:10px}.nd-nav{padding:10px 2px}.nd-logo{width:36px;height:36px}}
 
+
+/* NOVA avatar motion pass */
+.nd-avatar{animation:novaFloat 6s ease-in-out infinite;transform-origin:50% 55%}
+.nd-avatar svg{overflow:visible}
+.nd-avatar svg .nova-hair{transform-box:fill-box;transform-origin:50% 15%;animation:novaHair 7s ease-in-out infinite}
+.nd-avatar svg .nova-face{transform-box:fill-box;transform-origin:50% 50%;animation:novaFace 6s ease-in-out infinite}
+.nd-avatar svg .nova-eyes{transform-box:fill-box;transform-origin:50% 50%;animation:novaBlink 5.8s infinite}
+.nd-avatar svg .nova-particles{animation:novaSpark 3s ease-in-out infinite alternate}
+.nd-avatar svg .nova-ring{transform-box:fill-box;transform-origin:50% 50%;animation:novaOrbit 13s linear infinite}
+.nd-avatar svg .nova-ring.r2{animation-duration:17s;animation-direction:reverse}
+.nd-avatar svg .nova-body{transform-box:fill-box;transform-origin:50% 0;animation:novaBreath 4s ease-in-out infinite}
+@keyframes novaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes novaHair{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.2deg)}}
+@keyframes novaFace{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes novaBlink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.08)}}
+@keyframes novaSpark{from{opacity:.48}to{opacity:1}}
+@keyframes novaOrbit{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes novaBreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
+@media(prefers-reduced-motion:reduce){.nd-avatar,.nd-avatar *,.nd-heart{animation:none!important}}
+
 </style></head>
 <body>
 
@@ -76,21 +96,21 @@ body{background:#050817}#desk{display:none}
       <radialGradient id="glow"><stop stop-color="#fff"/><stop offset=".25" stop-color="#e6b8ff"/><stop offset="1" stop-color="#8d44ff" stop-opacity="0"/></radialGradient>
      </defs>
      <ellipse cx="210" cy="606" rx="170" ry="30" fill="#9b61ff" opacity=".2"/>
-     <path d="M70 650 Q50 500 110 420 Q145 385 210 390 Q285 380 325 430 Q385 505 360 650Z" fill="url(#suit)" stroke="#bd8aff" stroke-width="3"/>
+     <g class="nova-body"><path d="M70 650 Q50 500 110 420 Q145 385 210 390 Q285 380 325 430 Q385 505 360 650Z" fill="url(#suit)" stroke="#bd8aff" stroke-width="3"/>
      <path d="M155 360 L153 424 Q210 465 267 420 L260 350Z" fill="url(#skin)"/>
-     <path d="M104 255 Q65 65 190 45 Q325 15 332 180 Q360 340 306 472 Q280 410 289 285 L130 280 Q140 390 115 470 Q70 390 104 255Z" fill="url(#hair)" stroke="#c79aff" stroke-width="4"/>
-     <ellipse cx="210" cy="235" rx="91" ry="121" fill="url(#skin)" stroke="#ffd9ff" stroke-opacity=".6" stroke-width="2"/>
-     <path d="M118 215 Q100 92 202 75 Q300 65 306 192 Q275 145 248 139 Q195 180 122 157Z" fill="url(#hair)"/>
+     <path class="nova-hair" d="M104 255 Q65 65 190 45 Q325 15 332 180 Q360 340 306 472 Q280 410 289 285 L130 280 Q140 390 115 470 Q70 390 104 255Z" fill="url(#hair)" stroke="#c79aff" stroke-width="4"/>
+     <ellipse class="nova-face" cx="210" cy="235" rx="91" ry="121" fill="url(#skin)" stroke="#ffd9ff" stroke-opacity=".6" stroke-width="2"/>
+     <path class="nova-hair" d="M118 215 Q100 92 202 75 Q300 65 306 192 Q275 145 248 139 Q195 180 122 157Z" fill="url(#hair)"/>
      <path d="M126 215 Q155 195 181 211 M235 211 Q263 194 291 215" fill="none" stroke="#59376e" stroke-width="8" stroke-linecap="round"/>
-     <path d="M139 235 Q159 223 179 237 M241 237 Q261 223 281 235" fill="none" stroke="#291e51" stroke-width="5" stroke-linecap="round"/>
-     <ellipse cx="160" cy="238" rx="8" ry="5" fill="#f7f4ff"/><ellipse cx="260" cy="238" rx="8" ry="5" fill="#f7f4ff"/>
+     <g class="nova-eyes"><path d="M139 235 Q159 223 179 237 M241 237 Q261 223 281 235" fill="none" stroke="#291e51" stroke-width="5" stroke-linecap="round"/>
+     <ellipse cx="160" cy="238" rx="8" ry="5" fill="#f7f4ff"/><ellipse cx="260" cy="238" rx="8" ry="5" fill="#f7f4ff"/></g>
      <path d="M208 245 L199 277 Q210 287 221 277" fill="none" stroke="#9a5e91" stroke-width="3" stroke-linecap="round"/>
      <path d="M179 310 Q210 328 242 307 Q211 346 179 310Z" fill="#8d416d"/>
      <path d="M111 430 Q52 490 83 625 M310 423 Q374 494 338 630" fill="none" stroke="#d2a0ff" stroke-width="13" stroke-linecap="round" opacity=".8"/>
-     <path d="M120 472 Q210 520 300 470" fill="none" stroke="#72dfff" stroke-width="3" opacity=".9"/>
-     <g fill="#e9c8ff"><circle cx="90" cy="140" r="4"/><circle cx="320" cy="120" r="3"/><circle cx="73" cy="330" r="3"/><circle cx="348" cy="360" r="4"/><circle cx="135" cy="520" r="3"/><circle cx="290" cy="560" r="3"/></g>
-     <path d="M70 185 Q10 70 150 20 Q265 -20 340 80 Q390 160 340 250" fill="none" stroke="#a66bff" stroke-width="2" opacity=".85"/>
-     <path d="M45 270 Q-5 120 125 48 M330 45 Q435 130 375 290" fill="none" stroke="#54dfff" stroke-width="2" opacity=".55"/>
+     <path d="M120 472 Q210 520 300 470" fill="none" stroke="#72dfff" stroke-width="3" opacity=".9"/></g>
+     <g class="nova-particles" fill="#e9c8ff"><circle cx="90" cy="140" r="4"/><circle cx="320" cy="120" r="3"/><circle cx="73" cy="330" r="3"/><circle cx="348" cy="360" r="4"/><circle cx="135" cy="520" r="3"/><circle cx="290" cy="560" r="3"/></g>
+     <path class="nova-ring" d="M70 185 Q10 70 150 20 Q265 -20 340 80 Q390 160 340 250" fill="none" stroke="#a66bff" stroke-width="2" opacity=".85"/>
+     <path class="nova-ring r2" d="M45 270 Q-5 120 125 48 M330 45 Q435 130 375 290" fill="none" stroke="#54dfff" stroke-width="2" opacity=".55"/>
      <circle cx="210" cy="385" r="45" fill="url(#glow)"/>
     </svg><div class="nd-heart"></div>
    </div><div class="nd-caption">✦ YOUR PERSONAL AI COMPANION · NOVA ✦</div>

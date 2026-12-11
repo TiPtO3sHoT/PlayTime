@@ -90,7 +90,7 @@ function setupDiagnostics(w){
   set('webgl2',gl2?'AVAILABLE':'NOT AVAILABLE',gl2?'WebGL 2 context created successfully.':'This browser did not provide a WebGL 2 context.');
   set('wasm',typeof WebAssembly!=='undefined'?'AVAILABLE':'NOT AVAILABLE',typeof WebAssembly!=='undefined'?'WebAssembly API is present.':'WebAssembly is missing.');
   try{let x=document.createElement('canvas').getContext('2d');set('canvas',x?'AVAILABLE':'NOT AVAILABLE',x?'2D canvas context created.':'Canvas 2D context unavailable.')}catch(e){set('canvas','ERROR',e.message)}
-  set('gamepad',typeof navigator.getGamepads==='function'?'API AVAILABLE':'API NOT AVAILABLE',typeof navigator.getGamepads==='function'?'Press a controller button, then run tests again to check connected pads.':'Gamepad API is not exposed.');
+  let pads=[];try{pads=typeof navigator.getGamepads==='function'?[...(navigator.getGamepads()||[])].filter(Boolean):[]}catch(e){}set('gamepad',typeof navigator.getGamepads!=='function'?'API NOT AVAILABLE':pads.length?'CONTROLLER DETECTED':'API AVAILABLE · NO CONTROLLER',typeof navigator.getGamepads!=='function'?'Gamepad API is not exposed.':pads.length?pads.map(p=>p.id+' ('+p.buttons.length+' buttons, '+p.axes.length+' axes)').join(' | '):'Wake the controller by pressing a button, then run the tests again.');
   set('audio',typeof window.AudioContext==='function'||typeof window.webkitAudioContext==='function'?'API AVAILABLE':'NOT AVAILABLE','Audio API availability only; playback may require user interaction.');
   set('keyboard',keySeen?'EVENT RECEIVED':'WAITING','Press a keyboard key while this window is open.');
   set('mouse',pointerSeen?'EVENT RECEIVED':'WAITING','Move a physical mouse if supported. No event means the browser is not exposing it to this page.');

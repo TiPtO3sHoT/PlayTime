@@ -70,6 +70,36 @@ body{background:#050817}#desk{display:none}
 @keyframes novaBreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
 @media(prefers-reduced-motion:reduce){.nd-avatar,.nd-avatar *,}
 
+
+/* Full-body avatar and user-directed roaming controls */
+.nd-stage{overflow:hidden}
+.nd-avatar{width:min(64%,420px);height:96%;max-height:850px;cursor:grab;touch-action:none;user-select:none;z-index:2}
+.nd-avatar:active{cursor:grabbing}
+.nd-avatar svg{width:100%;height:100%;overflow:visible;transition:transform .16s ease-out;filter:drop-shadow(0 12px 30px #8a4cff66)}
+#novaCharacter{transform-box:fill-box;transform-origin:50% 90%;animation:novaIdle 4s ease-in-out infinite}
+.nova-face{transform-box:fill-box;transform-origin:50% 50%;animation:novaFace 6s ease-in-out infinite}
+.nova-eyes{transform-box:fill-box;transform-origin:50% 50%;animation:novaBlink 5.7s infinite}
+.nova-hair{transform-box:fill-box;transform-origin:50% 10%;animation:novaHair 7s ease-in-out infinite}
+.nova-arm{transform-box:fill-box;transform-origin:50% 8%;animation:novaArms 4s ease-in-out infinite}
+.nova-leg{transform-box:fill-box;transform-origin:50% 5%}
+.nova-particles{animation:novaSpark 2.8s ease-in-out infinite alternate}
+.nd-avatar.is-walking #novaCharacter{animation:novaWalk .42s ease-in-out infinite alternate}
+.nd-avatar.is-walking .nova-leg-left{animation:novaStepLeft .42s ease-in-out infinite alternate}
+.nd-avatar.is-walking .nova-leg-right{animation:novaStepRight .42s ease-in-out infinite alternate}
+.nd-avatar.is-walking .nova-arm-left{animation:novaStepRight .42s ease-in-out infinite alternate}
+.nd-avatar.is-walking .nova-arm-right{animation:novaStepLeft .42s ease-in-out infinite alternate}
+@keyframes novaIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes novaWalk{from{translate:0 0}to{translate:0 -4px}}
+@keyframes novaStepLeft{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+@keyframes novaStepRight{from{transform:rotate(10deg)}to{transform:rotate(-10deg)}}
+@keyframes novaFace{0%,100%{translate:0 0}50%{translate:0 -1px}}
+@keyframes novaBlink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.07)}}
+@keyframes novaHair{0%,100%{rotate:-.6deg}50%{rotate:.8deg}}
+@keyframes novaArms{0%,100%{rotate:-.5deg}50%{rotate:.5deg}}
+@keyframes novaSpark{from{opacity:.4}to{opacity:1}}
+@media(max-width:900px){.nd-avatar{width:76%;height:94%}}
+@media(max-width:620px){.nd-avatar{width:92%;height:94%}}
+@media(prefers-reduced-motion:reduce){#novaCharacter,.nd-avatar *{animation:none!important}}
 </style></head>
 <body>
 
@@ -88,31 +118,44 @@ body{background:#050817}#desk{display:none}
   <div class="nd-topline"><span>PERSONAL COMMAND DECK</span><span class="nd-time" id="ndTime">--:--<small>LOCAL TIME</small></span></div>
   <div class="nd-stage"><div class="nd-planet"></div>
    <div class="nd-avatar" aria-label="NOVA avatar concept">
-    <svg viewBox="0 0 420 650" role="img" aria-label="Stylized holographic feminine AI avatar">
-     <defs>
-      <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d5ff"/><stop offset=".35" stop-color="#a56bff"/><stop offset=".72" stop-color="#47247f"/><stop offset="1" stop-color="#151a48"/></linearGradient>
-      <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe4df"/><stop offset=".55" stop-color="#c98db5"/><stop offset="1" stop-color="#744b9d"/></linearGradient>
-      <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b88cff"/><stop offset=".4" stop-color="#29205d"/><stop offset="1" stop-color="#0b1839"/></linearGradient>
-      
-     </defs>
-     <ellipse cx="210" cy="606" rx="170" ry="30" fill="#9b61ff" opacity=".2"/>
-     <g class="nova-body"><path d="M70 650 Q50 500 110 420 Q145 385 210 390 Q285 380 325 430 Q385 505 360 650Z" fill="url(#suit)" stroke="#bd8aff" stroke-width="3"/>
-     <path d="M155 360 L153 424 Q210 465 267 420 L260 350Z" fill="url(#skin)"/>
-     <path class="nova-hair" d="M104 255 Q65 65 190 45 Q325 15 332 180 Q360 340 306 472 Q280 410 289 285 L130 280 Q140 390 115 470 Q70 390 104 255Z" fill="url(#hair)" stroke="#c79aff" stroke-width="4"/>
-     <ellipse class="nova-face" cx="210" cy="235" rx="91" ry="121" fill="url(#skin)" stroke="#ffd9ff" stroke-opacity=".6" stroke-width="2"/>
-     <path class="nova-hair" d="M118 215 Q100 92 202 75 Q300 65 306 192 Q275 145 248 139 Q195 180 122 157Z" fill="url(#hair)"/>
-     <path d="M126 215 Q155 195 181 211 M235 211 Q263 194 291 215" fill="none" stroke="#59376e" stroke-width="8" stroke-linecap="round"/>
-     <g class="nova-eyes"><path d="M139 235 Q159 223 179 237 M241 237 Q261 223 281 235" fill="none" stroke="#291e51" stroke-width="5" stroke-linecap="round"/>
-     <ellipse cx="160" cy="238" rx="8" ry="5" fill="#f7f4ff"/><ellipse cx="260" cy="238" rx="8" ry="5" fill="#f7f4ff"/></g>
-     <path d="M208 245 L199 277 Q210 287 221 277" fill="none" stroke="#9a5e91" stroke-width="3" stroke-linecap="round"/>
-     <path d="M179 310 Q210 328 242 307 Q211 346 179 310Z" fill="#8d416d"/>
-     <path d="M111 430 Q52 490 83 625 M310 423 Q374 494 338 630" fill="none" stroke="#d2a0ff" stroke-width="13" stroke-linecap="round" opacity=".8"/>
-     <path d="M120 472 Q210 520 300 470" fill="none" stroke="#72dfff" stroke-width="3" opacity=".9"/></g>
-     <g class="nova-particles" fill="#e9c8ff"><circle cx="90" cy="140" r="4"/><circle cx="320" cy="120" r="3"/><circle cx="73" cy="330" r="3"/><circle cx="348" cy="360" r="4"/><circle cx="135" cy="520" r="3"/><circle cx="290" cy="560" r="3"/></g>
-     <path class="nova-ring" d="M70 185 Q10 70 150 20 Q265 -20 340 80 Q390 160 340 250" fill="none" stroke="#a66bff" stroke-width="2" opacity=".85"/>
-     <path class="nova-ring r2" d="M45 270 Q-5 120 125 48 M330 45 Q435 130 375 290" fill="none" stroke="#54dfff" stroke-width="2" opacity=".55"/>
-     
-    </svg>
+    <svg viewBox="0 0 420 900" role="img" aria-label="Full-body feminine AI avatar, NOVA">
+<defs>
+ <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5e2ff"/><stop offset=".3" stop-color="#bd8aff"/><stop offset=".68" stop-color="#6437a4"/><stop offset="1" stop-color="#171b45"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe8e8"/><stop offset=".55" stop-color="#d49dbd"/><stop offset="1" stop-color="#855b9e"/></linearGradient>
+ <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c69aff"/><stop offset=".38" stop-color="#39306f"/><stop offset="1" stop-color="#09172f"/></linearGradient>
+ <linearGradient id="boot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a879ed"/><stop offset="1" stop-color="#10152e"/></linearGradient>
+</defs>
+<g id="novaCharacter">
+ <ellipse cx="210" cy="858" rx="110" ry="17" fill="#9b61ff" opacity=".24"/>
+ <!-- legs and boots -->
+ <g class="nova-leg nova-leg-left"><path d="M164 493 Q145 610 153 755 L148 823 Q172 844 202 826 L211 752 Q220 620 218 500Z" fill="url(#suit)" stroke="#b58cff" stroke-width="3"/><path d="M151 790 L202 790 L207 831 Q183 851 143 833Z" fill="url(#boot)" stroke="#8eafff" stroke-width="3"/><path d="M151 829 Q173 843 205 829" fill="none" stroke="#5de3ff" stroke-width="4"/></g>
+ <g class="nova-leg nova-leg-right"><path d="M218 500 Q214 620 222 752 L227 823 Q256 843 280 824 L272 750 Q279 610 254 493Z" fill="url(#suit)" stroke="#b58cff" stroke-width="3"/><path d="M226 790 L278 790 L287 833 Q257 851 224 831Z" fill="url(#boot)" stroke="#8eafff" stroke-width="3"/><path d="M225 829 Q253 843 285 829" fill="none" stroke="#5de3ff" stroke-width="4"/></g>
+ <!-- arms -->
+ <g class="nova-arm nova-arm-left"><path d="M151 302 Q105 323 91 410 L63 551 Q57 581 80 589 Q101 591 111 559 L150 435 L189 365Z" fill="url(#skin)" stroke="#d7a7ef" stroke-width="3"/><path d="M70 548 Q91 562 111 557 L101 590 Q78 603 61 579Z" fill="url(#suit)" stroke="#c18aff" stroke-width="3"/></g>
+ <g class="nova-arm nova-arm-right"><path d="M268 302 Q315 323 329 410 L356 551 Q362 581 339 589 Q318 591 308 559 L269 435 L231 365Z" fill="url(#skin)" stroke="#d7a7ef" stroke-width="3"/><path d="M349 548 Q328 562 308 557 L318 590 Q341 603 358 579Z" fill="url(#suit)" stroke="#c18aff" stroke-width="3"/></g>
+ <!-- torso -->
+ <path d="M153 270 Q210 250 267 270 L300 465 Q270 514 210 520 Q150 514 120 465Z" fill="url(#suit)" stroke="#c49aff" stroke-width="4"/>
+ <path d="M166 294 Q210 321 254 294 L245 443 Q210 470 175 443Z" fill="#211b4c" stroke="#79dfff" stroke-width="2"/>
+ <path d="M150 467 Q210 495 270 467 L259 530 Q210 558 161 530Z" fill="url(#suit)" stroke="#b78aff" stroke-width="3"/>
+ <path d="M174 303 Q210 322 246 303" fill="none" stroke="#e4c4ff" stroke-width="4"/>
+ <path d="M128 411 Q210 439 292 411" fill="none" stroke="#60dfff" stroke-width="3" opacity=".8"/>
+ <!-- neck -->
+ <path d="M183 220 L181 282 Q210 305 239 282 L237 220Z" fill="url(#skin)"/>
+ <!-- hair back -->
+ <path class="nova-hair" d="M112 160 Q76 24 205 30 Q346 15 322 180 Q345 330 300 405 L278 275 L135 277 L111 399 Q68 292 112 160Z" fill="url(#hair)" stroke="#d4a9ff" stroke-width="4"/>
+ <!-- face -->
+ <g class="nova-face"><ellipse cx="210" cy="151" rx="88" ry="112" fill="url(#skin)" stroke="#ffe1ff" stroke-opacity=".7" stroke-width="2"/>
+ <path d="M124 143 Q145 40 216 47 Q284 43 298 142 Q267 111 246 108 Q188 145 128 115Z" fill="url(#hair)"/>
+ <path d="M139 157 Q160 143 181 157 M239 157 Q260 143 281 157" fill="none" stroke="#57386f" stroke-width="7" stroke-linecap="round"/>
+ <g class="nova-eyes"><path d="M143 171 Q160 162 178 173 M242 173 Q260 162 277 171" fill="none" stroke="#241b48" stroke-width="5" stroke-linecap="round"/><ellipse cx="161" cy="174" rx="7" ry="5" fill="#fff"/><ellipse cx="259" cy="174" rx="7" ry="5" fill="#fff"/></g>
+ <path d="M208 181 L200 210 Q210 217 220 210" fill="none" stroke="#9a5e91" stroke-width="3" stroke-linecap="round"/>
+ <path d="M181 238 Q210 253 239 237 Q211 270 181 238Z" fill="#934d7d"/>
+ </g>
+ <!-- front locks -->
+ <path class="nova-hair" d="M126 145 Q105 80 160 42 Q204 4 258 42 Q299 73 291 139 Q269 103 249 91 Q194 131 126 112Z" fill="url(#hair)"/>
+ <path d="M119 112 Q82 194 124 284 M294 103 Q335 193 295 293" fill="none" stroke="#e0c0ff" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+ <g class="nova-particles" fill="#f0d5ff"><circle cx="94" cy="98" r="4"/><circle cx="318" cy="127" r="4"/><circle cx="91" cy="364" r="3"/><circle cx="334" cy="374" r="3"/><circle cx="138" cy="690" r="3"/><circle cx="284" cy="706" r="3"/><circle cx="211" cy="565" r="3"/></g>
+</g></svg>
    </div><div class="nd-caption">NOVA · YOUR PERSONAL AI COMPANION</div>
   </div>
  </section>
@@ -229,6 +272,10 @@ function runGame(w){let c=w.querySelector('#game'),ctx=c.getContext('2d'),score=
 function frame(t){if(!alive)return;let dt=Math.min(.04,(t-last)/1000||.016);last=t;let W=c.clientWidth,H=c.clientHeight,p=[...(navigator.getGamepads?.()||[])].find(Boolean),axis=p?.axes?.[0]||0;if(keys.has('ArrowLeft')||keys.has('a'))x-=dt*1.5;if(keys.has('ArrowRight')||keys.has('d'))x+=dt*1.5;x+=axis*dt*1.5;x=Math.max(.04,Math.min(.96,x));if(Math.random()<dt*.9)blocks.push({x:Math.random()*W,y:-20,s:15+Math.random()*16});blocks.forEach(b=>b.y+=dt*155);blocks=blocks.filter(b=>b.y<H+25);ctx.clearRect(0,0,W,H);let px=x*W,py=H-25;ctx.fillStyle='#39dfff';ctx.shadowBlur=17;ctx.shadowColor='#39dfff';ctx.fillRect(px-9,py-9,18,18);ctx.shadowBlur=0;ctx.fillStyle='#ff5b9c';for(let b of blocks){ctx.fillRect(b.x,b.y,b.s,b.s);if(Math.abs(px-b.x-b.s/2)<16&&Math.abs(py-b.y-b.s/2)<16){alive=false;toast('Game over · Score '+Math.floor(score))}}score+=dt*10;w.querySelector('#score').textContent='Score: '+Math.floor(score);if(alive)raf=requestAnimationFrame(frame)}
 raf=requestAnimationFrame(frame);w.querySelector('#restart').onclick=()=>{w._stop();w.remove();wins.splice(wins.indexOf(w),1);let t=$('[data-task="runner"]');if(t)t.remove();launch('runner')}
 }
+
+
+/* Move NOVA around her stage: drag/touch or use WASD / arrow keys. */
+(()=>{const avatar=document.querySelector('.nd-avatar'),stage=document.querySelector('.nd-stage');if(!avatar||!stage)return;let x=0,y=0,drag=false,sx=0,sy=0,ox=0,oy=0;const draw=()=>{const r=stage.getBoundingClientRect(),a=avatar.getBoundingClientRect(),limX=Math.max(0,(r.width-a.width)/2),limY=Math.max(0,(r.height-a.height)/2);x=Math.max(-limX,Math.min(limX,x));y=Math.max(-limY,Math.min(limY,y));avatar.style.translate=x+'px '+y+'px'};avatar.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;sy=e.clientY;ox=x;oy=y;avatar.setPointerCapture(e.pointerId)});avatar.addEventListener('pointermove',e=>{if(!drag)return;x=ox+e.clientX-sx;y=oy+e.clientY-sy;draw()});avatar.addEventListener('pointerup',()=>{drag=false});avatar.addEventListener('pointercancel',()=>{drag=false});const keys=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','w','a','s','d'];window.addEventListener('keydown',e=>{if(!keys.includes(e.key)||/INPUT|TEXTAREA/.test(document.activeElement?.tagName||''))return;e.preventDefault();const k=e.key.toLowerCase(),step=e.shiftKey?28:12;if(k==='arrowleft'||k==='a')x-=step;if(k==='arrowright'||k==='d')x+=step;if(k==='arrowup'||k==='w')y-=step;if(k==='arrowdown'||k==='s')y+=step;avatar.classList.add('is-walking');draw()});window.addEventListener('keyup',e=>{if(keys.includes(e.key))avatar.classList.remove('is-walking')});window.addEventListener('resize',draw);draw()})();
 
 /* NOVA dashboard: interactive local preview; AI backend is not connected yet. */
 const ndClock=()=>{const d=new Date(),e=document.getElementById('ndTime');if(e)e.innerHTML=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'<small>'+d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})+'</small>'};ndClock();setInterval(ndClock,10000);

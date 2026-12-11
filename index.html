@@ -20,8 +20,92 @@ button,input,textarea{font:inherit}button{color:inherit;background:#ffffff12;bor
 canvas{display:block;width:100%;height:100%;min-height:150px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(#14264a,#081225);touch-action:none}
 #mouseHint{position:fixed;right:12px;top:12px;z-index:1500;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#090d1edb;color:var(--muted);font-size:12px;pointer-events:none}a{color:#9edfff}kbd{background:#ffffff18;border:1px solid var(--line);border-radius:5px;padding:2px 5px}
 @media(max-width:600px){#desk{padding:10px;gap:5px}.shortcut{width:72px}.win{left:3%!important;top:4%!important;width:94vw!important;height:84vh!important}.body{padding:11px}}
+
+/* NOVA command-deck visual upgrade */
+body{background:#050817}#desk{display:none}
+#novaDeck{position:fixed;inset:0 0 54px;display:grid;grid-template-columns:180px minmax(240px,1fr) minmax(300px,410px);gap:16px;padding:18px;background:radial-gradient(ellipse at 48% 48%,#392264 0,transparent 43%),radial-gradient(ellipse at 80% 70%,#07536b77 0,transparent 40%),linear-gradient(120deg,#050817,#10132b 55%,#061426);overflow:hidden}
+#novaDeck:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 95px,#a5b9ff08 96px 97px);pointer-events:none}
+.nd-side,.nd-center,.nd-right{position:relative;z-index:1;min-height:0}.nd-side{display:flex;flex-direction:column;gap:11px}
+.nd-brand{display:flex;align-items:center;gap:10px;padding:8px 4px 23px;font-size:22px;font-weight:700}.nd-brand small{display:block;font-size:10px;color:#9ca9d5;font-weight:400;letter-spacing:1px;margin-top:3px}
+.nd-logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#367bff,#8e4dff);box-shadow:0 0 28px #6b58ff88;font-size:23px}
+.nd-nav{display:flex;align-items:center;gap:12px;width:100%;padding:13px;border:1px solid transparent;border-radius:14px;background:transparent;text-align:left;color:#dce7ff;font-size:14px}
+.nd-nav span:first-child{font-size:21px;width:24px;text-align:center}.nd-nav.active,.nd-nav:hover{background:linear-gradient(100deg,#245dce99,#6e3acb55);border-color:#7f9bff77;box-shadow:0 0 24px #356bff44}
+.nd-sidefoot{margin-top:auto;padding:12px;border:1px solid #8daaff33;border-radius:14px;background:#07142ac9;color:#9eadd5;font-size:11px;line-height:1.6}
+.nd-center{display:flex;justify-content:center;align-items:center;min-width:0}.nd-topline{position:absolute;top:8px;left:4px;right:4px;display:flex;justify-content:space-between;color:#b8c8f3;font-size:11px;letter-spacing:1.5px}
+.nd-time{position:absolute;right:6px;top:5px;text-align:right;color:#dbe5ff;font-size:18px;letter-spacing:0}.nd-time small{display:block;font-size:10px;color:#9baad1;margin-top:4px}
+.nd-stage{position:relative;width:min(100%,720px);height:min(78vh,760px);display:flex;align-items:center;justify-content:center}
+.nd-planet{position:absolute;width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8dfff 0,#3378bd 15%,#16366f 37%,#07152f 62%,transparent 70%);filter:drop-shadow(0 0 40px #328bff88);opacity:.48;transform:translate(18%,15%)}
+.nd-orbit{position:absolute;width:88%;height:68%;border:1px solid #a78bff66;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 20px #7c50ff33}.nd-orbit.two{width:100%;height:80%;transform:rotate(28deg);border-color:#42d5ff44}
+.nd-avatar{position:relative;width:min(68%,390px);height:88%;max-height:640px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 12px 38px #8a4cff66)}
+.nd-avatar svg{width:100%;height:100%;overflow:visible}.nd-heart{position:absolute;left:50%;top:59%;width:42px;height:42px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff 0,#f4caff 18%,#c17cff 40%,#8d46ff55 70%,transparent 75%);box-shadow:0 0 18px #e2aaff,0 0 45px #9d50ff;animation:heartPulse 2.4s ease-in-out infinite}
+@keyframes heartPulse{50%{transform:translate(-50%,-50%) scale(1.22);opacity:.78}}
+.nd-caption{position:absolute;bottom:1px;left:10%;right:10%;text-align:center;border:1px solid #9e83ff88;border-radius:30px;padding:10px;background:#100c2ac9;box-shadow:0 0 25px #8c51ff55;color:#e9dcff;font-size:12px}
+.nd-right{display:flex;flex-direction:column;gap:14px;min-width:0;padding-top:40px}.nd-panel{border:1px solid #7796ff77;border-radius:19px;background:linear-gradient(145deg,#090f27ef,#0b1530d9);box-shadow:0 18px 55px #0008,0 0 28px #5c46ff22;backdrop-filter:blur(18px);overflow:hidden}
+.nd-panelhead{display:flex;align-items:center;gap:10px;padding:15px 18px;border-bottom:1px solid #a58cff55;font-size:17px;font-weight:700}.nd-online{font-size:11px;color:#42efc2;font-weight:500}
+.nd-chat{padding:18px;min-height:235px;max-height:42vh;overflow:auto;line-height:1.55}.nd-chat p{margin:0 0 12px}.nd-suggestions{display:grid;gap:8px;margin-top:14px}.nd-suggestions button{border:0;background:transparent;text-align:left;padding:4px 0;color:#d9d9ff}.nd-suggestions button:before{content:"✦";color:#b18aff;margin-right:12px}
+.nd-compose{display:flex;gap:8px;padding:10px 12px;margin:0 12px 13px;border:1px solid #a76cff;border-radius:14px;background:#160e34;box-shadow:0 0 18px #873fff33}.nd-compose input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:5px}.nd-compose button{border:0;background:transparent;color:#c8a6ff;font-size:21px}
+.nd-quick{padding:13px 16px}.nd-quickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.nd-quickgrid button{border:0;background:transparent;padding:8px 2px;font-size:11px;color:#d6e5ff;display:flex;flex-direction:column;align-items:center;gap:7px}.nd-quickgrid b{font-size:22px;color:#69caff;text-shadow:0 0 14px #4a9fff}
+.nd-status{display:flex;justify-content:space-between;gap:8px;padding:11px 14px;color:#a9bce9;font-size:11px}.nd-status strong{color:#40e6b8;font-weight:500}
+#bar{background:#070b1def}#novaDeck button{cursor:pointer}
+@media(max-width:900px){#novaDeck{grid-template-columns:62px minmax(160px,1fr) minmax(235px,38vw);gap:8px;padding:9px}.nd-brand{justify-content:center;font-size:0}.nd-brand>div:last-child{display:none}.nd-nav{justify-content:center;padding:12px 4px}.nd-nav span:last-child,.nd-sidefoot{display:none}.nd-stage{height:76vh}.nd-avatar{width:85%}.nd-chat{min-height:190px;padding:12px}.nd-right{padding-top:36px}}
+@media(max-width:620px){#novaDeck{grid-template-columns:48px minmax(0,1fr);gap:6px;padding:7px}.nd-right{display:none}.nd-stage{height:78vh}.nd-avatar{width:94%;height:84%}.nd-topline{font-size:9px}.nd-caption{left:2%;right:2%;font-size:10px}.nd-nav{padding:10px 2px}.nd-logo{width:36px;height:36px}}
+
 </style></head>
 <body>
+
+<section id="novaDeck" aria-label="PlayTime desktop">
+ <aside class="nd-side">
+  <div class="nd-brand"><div class="nd-logo">◈</div><div>PlayTime<small>EXPLORE · CREATE · PLAY</small></div></div>
+  <button class="nd-nav active"><span>⌂</span><span>Desktop</span></button>
+  <button class="nd-nav" data-app-open="nova"><span>✦</span><span>NOVA</span></button>
+  <button class="nd-nav" data-app-open="games"><span>🎮</span><span>Games</span></button>
+  <button class="nd-nav" data-app-open="web"><span>▦</span><span>Apps & Web</span></button>
+  <button class="nd-nav" data-app-open="files"><span>▱</span><span>Files</span></button>
+  <button class="nd-nav" data-app-open="settings"><span>⚙</span><span>Settings</span></button>
+  <div class="nd-sidefoot">SYSTEM STATUS<br><strong>● PLAYTIME ONLINE</strong><br>Desktop interface ready<br>NOVA cloud brain: not connected yet</div>
+ </aside>
+ <section class="nd-center">
+  <div class="nd-topline"><span>PERSONAL COMMAND DECK</span><span class="nd-time" id="ndTime">--:--<small>LOCAL TIME</small></span></div>
+  <div class="nd-stage"><div class="nd-planet"></div><div class="nd-orbit"></div><div class="nd-orbit two"></div>
+   <div class="nd-avatar" aria-label="NOVA avatar concept">
+    <svg viewBox="0 0 420 650" role="img" aria-label="Stylized holographic feminine AI avatar">
+     <defs>
+      <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d5ff"/><stop offset=".35" stop-color="#a56bff"/><stop offset=".72" stop-color="#47247f"/><stop offset="1" stop-color="#151a48"/></linearGradient>
+      <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe4df"/><stop offset=".55" stop-color="#c98db5"/><stop offset="1" stop-color="#744b9d"/></linearGradient>
+      <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b88cff"/><stop offset=".4" stop-color="#29205d"/><stop offset="1" stop-color="#0b1839"/></linearGradient>
+      <radialGradient id="glow"><stop stop-color="#fff"/><stop offset=".25" stop-color="#e6b8ff"/><stop offset="1" stop-color="#8d44ff" stop-opacity="0"/></radialGradient>
+     </defs>
+     <ellipse cx="210" cy="606" rx="170" ry="30" fill="#9b61ff" opacity=".2"/>
+     <path d="M70 650 Q50 500 110 420 Q145 385 210 390 Q285 380 325 430 Q385 505 360 650Z" fill="url(#suit)" stroke="#bd8aff" stroke-width="3"/>
+     <path d="M155 360 L153 424 Q210 465 267 420 L260 350Z" fill="url(#skin)"/>
+     <path d="M104 255 Q65 65 190 45 Q325 15 332 180 Q360 340 306 472 Q280 410 289 285 L130 280 Q140 390 115 470 Q70 390 104 255Z" fill="url(#hair)" stroke="#c79aff" stroke-width="4"/>
+     <ellipse cx="210" cy="235" rx="91" ry="121" fill="url(#skin)" stroke="#ffd9ff" stroke-opacity=".6" stroke-width="2"/>
+     <path d="M118 215 Q100 92 202 75 Q300 65 306 192 Q275 145 248 139 Q195 180 122 157Z" fill="url(#hair)"/>
+     <path d="M126 215 Q155 195 181 211 M235 211 Q263 194 291 215" fill="none" stroke="#59376e" stroke-width="8" stroke-linecap="round"/>
+     <path d="M139 235 Q159 223 179 237 M241 237 Q261 223 281 235" fill="none" stroke="#291e51" stroke-width="5" stroke-linecap="round"/>
+     <ellipse cx="160" cy="238" rx="8" ry="5" fill="#f7f4ff"/><ellipse cx="260" cy="238" rx="8" ry="5" fill="#f7f4ff"/>
+     <path d="M208 245 L199 277 Q210 287 221 277" fill="none" stroke="#9a5e91" stroke-width="3" stroke-linecap="round"/>
+     <path d="M179 310 Q210 328 242 307 Q211 346 179 310Z" fill="#8d416d"/>
+     <path d="M111 430 Q52 490 83 625 M310 423 Q374 494 338 630" fill="none" stroke="#d2a0ff" stroke-width="13" stroke-linecap="round" opacity=".8"/>
+     <path d="M120 472 Q210 520 300 470" fill="none" stroke="#72dfff" stroke-width="3" opacity=".9"/>
+     <g fill="#e9c8ff"><circle cx="90" cy="140" r="4"/><circle cx="320" cy="120" r="3"/><circle cx="73" cy="330" r="3"/><circle cx="348" cy="360" r="4"/><circle cx="135" cy="520" r="3"/><circle cx="290" cy="560" r="3"/></g>
+     <path d="M70 185 Q10 70 150 20 Q265 -20 340 80 Q390 160 340 250" fill="none" stroke="#a66bff" stroke-width="2" opacity=".85"/>
+     <path d="M45 270 Q-5 120 125 48 M330 45 Q435 130 375 290" fill="none" stroke="#54dfff" stroke-width="2" opacity=".55"/>
+     <circle cx="210" cy="385" r="45" fill="url(#glow)"/>
+    </svg><div class="nd-heart"></div>
+   </div><div class="nd-caption">✦ YOUR PERSONAL AI COMPANION · NOVA ✦</div>
+  </div>
+ </section>
+ <aside class="nd-right">
+  <section class="nd-panel"><div class="nd-panelhead">NOVA <span class="nd-online">● PREVIEW MODE</span><span style="margin-left:auto;color:#6bdcff">◖)))</span></div>
+   <div class="nd-chat" id="ndChat"><p>Hello. I'm NOVA's new PlayTime interface. 💜</p><p>My avatar and command deck are taking shape. The live AI brain and voice connection are the next integration step.</p><div class="nd-suggestions"><button data-prompt="Continue our space game project">Continue our space project</button><button data-prompt="Show my games">Check out games</button><button data-prompt="Help me build something">Ask me anything</button><button data-prompt="Let's just chat">Or just relax and chat ♥</button></div></div>
+   <form class="nd-compose" id="ndForm"><span style="font-size:20px;color:#cba6ff">♩</span><input id="ndInput" autocomplete="off" placeholder="Talk to NOVA…"><button aria-label="Send message">➤</button></form>
+  </section>
+  <section class="nd-panel nd-quick"><div class="nd-panelhead" style="padding:2px 0 12px;border:0;font-size:14px">Quick Actions</div><div class="nd-quickgrid"><button data-app-open="games"><b>🎮</b>Launch Game</button><button data-app-open="web"><b>◎</b>Open Browser</button><button data-app-open="diagnostics"><b>⟳</b>Hardware Test</button><button data-app-open="settings"><b>⚙</b>Settings</button></div></section>
+  <section class="nd-panel nd-status"><span>● System Status<br><strong>● Interface operational</strong></span><span>Network<br>Browser session</span></section>
+ </aside>
+</section>
+
 <main id="desk">
 <div class="shortcut" tabindex="0" data-app="files"><i>📁</i><span>File Space</span></div>
 <div class="shortcut" tabindex="0" data-app="games"><i>🎮</i><span>Game Center</span></div>
@@ -38,6 +122,7 @@ canvas{display:block;width:100%;height:100%;min-height:150px;border:1px solid va
 document.body.tabIndex=0;window.addEventListener('load',()=>document.body.focus());
 const $=s=>document.querySelector(s),wins=[];let z=20,active=null,keys=new Set(),raf=0;
 const apps={
+nova:['✦','NOVA',`<h2>NOVA</h2><p class="muted">Avatar and PlayTime interface preview. The cloud brain, persistent memory and live voice service are not connected yet.</p><div class="card">Next integration: connect the shared NOVA service used by the Android app.</div>`],
 files:['📁','File Space',`<h2>File Space</h2><p class="muted">This is a safe browser workspace. Web apps cannot browse protected PS4 storage, installed games, or system files.</p><div class="grid"><div class="card">🗂️ <b>Desktop</b><p class="muted">Your PlayTime shortcuts</p></div><div class="card">☁️ <b>Cloud Space</b><p class="muted">Online storage integrations can be added later.</p></div><div class="card">💾 <b>Browser Data</b><p class="muted">Preferences saved by this browser.</p></div></div>`],
 games:['🎮','Game Center',`<h2>Game Center</h2><p class="muted">Launch built-in browser games or try a cloud gaming service if the PS4 browser supports it.</p><div class="grid"><button class="tile" data-launch="runner">🟣 <strong>Neon Runner</strong><small class="muted">Playable mini-game</small></button><button class="tile" data-launch="web">☁️ <strong>Cloud Gaming</strong><small class="muted">Browse supported services</small></button></div><p class="muted">This web desktop cannot install or launch native PS4/PC games. Cloud services may not support the PS4 browser.</p>`],
 web:['🌐','Web & Cloud',`<h2>Web & Cloud</h2><div class="card"><b>Cloud gaming links</b><p><a target="_blank" rel="noopener" href="https://www.xbox.com/play">Xbox Cloud Gaming</a></p><p><a target="_blank" rel="noopener" href="https://www.nvidia.com/geforce-now/">GeForce NOW</a></p><p class="muted">These services have their own device, region, account and subscription requirements. PS4 browser compatibility is not guaranteed.</p></div><button id="searchWeb">Open web search</button>`],
@@ -124,6 +209,15 @@ function runGame(w){let c=w.querySelector('#game'),ctx=c.getContext('2d'),score=
 function frame(t){if(!alive)return;let dt=Math.min(.04,(t-last)/1000||.016);last=t;let W=c.clientWidth,H=c.clientHeight,p=[...(navigator.getGamepads?.()||[])].find(Boolean),axis=p?.axes?.[0]||0;if(keys.has('ArrowLeft')||keys.has('a'))x-=dt*1.5;if(keys.has('ArrowRight')||keys.has('d'))x+=dt*1.5;x+=axis*dt*1.5;x=Math.max(.04,Math.min(.96,x));if(Math.random()<dt*.9)blocks.push({x:Math.random()*W,y:-20,s:15+Math.random()*16});blocks.forEach(b=>b.y+=dt*155);blocks=blocks.filter(b=>b.y<H+25);ctx.clearRect(0,0,W,H);let px=x*W,py=H-25;ctx.fillStyle='#39dfff';ctx.shadowBlur=17;ctx.shadowColor='#39dfff';ctx.fillRect(px-9,py-9,18,18);ctx.shadowBlur=0;ctx.fillStyle='#ff5b9c';for(let b of blocks){ctx.fillRect(b.x,b.y,b.s,b.s);if(Math.abs(px-b.x-b.s/2)<16&&Math.abs(py-b.y-b.s/2)<16){alive=false;toast('Game over · Score '+Math.floor(score))}}score+=dt*10;w.querySelector('#score').textContent='Score: '+Math.floor(score);if(alive)raf=requestAnimationFrame(frame)}
 raf=requestAnimationFrame(frame);w.querySelector('#restart').onclick=()=>{w._stop();w.remove();wins.splice(wins.indexOf(w),1);let t=$('[data-task="runner"]');if(t)t.remove();launch('runner')}
 }
+
+/* NOVA dashboard: interactive local preview; AI backend is not connected yet. */
+const ndClock=()=>{const d=new Date(),e=document.getElementById('ndTime');if(e)e.innerHTML=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'<small>'+d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})+'</small>'};ndClock();setInterval(ndClock,10000);
+document.querySelectorAll('[data-app-open]').forEach(b=>b.addEventListener('click',()=>launch(b.dataset.appOpen)));
+const ndChat=document.getElementById('ndChat'),ndInput=document.getElementById('ndInput');
+function ndSend(v){const q=(v||'').trim();if(!q)return;const p=document.createElement('p');const strong=document.createElement('b');strong.textContent='You: ';strong.style.color='#bba0ff';p.append(strong,document.createTextNode(q));ndChat.appendChild(p);const reply=document.createElement('p');reply.textContent="I'm in interface preview mode. The live NOVA brain and voice service still need connecting; this is where our conversations will happen. 💜";ndChat.appendChild(reply);ndInput.value='';ndChat.scrollTop=ndChat.scrollHeight}
+document.getElementById('ndForm').addEventListener('submit',e=>{e.preventDefault();ndSend(ndInput.value)});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>ndSend(b.dataset.prompt)));
+
 $('#desk').querySelectorAll('.shortcut').forEach(s=>{s.onclick=()=>launch(s.dataset.app);s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();launch(s.dataset.app)}}});
 $('#tiles').innerHTML=Object.entries(apps).map(([id,a])=>'<button class="tile" data-id="'+id+'">'+a[0]+'<strong>'+a[1]+'</strong></button>').join('');
 $('#tiles').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{$('#menu').classList.remove('open');launch(b.dataset.id)});

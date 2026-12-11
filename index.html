@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090d1d"><title>PlayTime Desktop</title>
+<style>
+:root{--a:#9a75ff;--b:#37d9ff;--glass:rgba(13,19,39,.88);--line:#ffffff25;--txt:#f1f3ff;--muted:#aab4d0}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b19;color:var(--txt);font:14px "Segoe UI",Arial,sans-serif}
+body{background:radial-gradient(ellipse at 18% 18%,#3c286c 0,transparent 37%),radial-gradient(ellipse at 82% 72%,#104c68 0,transparent 38%),linear-gradient(135deg,#080b19,#141a34 60%,#080d1b)}
+button,input,textarea{font:inherit}button{color:inherit;background:#ffffff12;border:1px solid var(--line);border-radius:9px;padding:8px 11px;cursor:pointer}button:focus-visible,.shortcut:focus-visible{outline:2px solid var(--b)}button:hover{background:#9674ff35}
+#desk{position:absolute;inset:0 0 54px;padding:20px;display:flex;flex-flow:column wrap;align-content:flex-start;gap:12px}
+.shortcut{width:88px;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:12px;text-align:center;cursor:pointer;text-shadow:0 2px 5px #000}
+.shortcut:hover,.shortcut:focus{background:#ffffff16;border-color:#ffffff20}.shortcut i{font-style:normal;font-size:32px}.shortcut span{font-size:12px}
+#bar{height:54px;position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;gap:9px;padding:0 12px;background:#090d1eeF;border-top:1px solid var(--line);backdrop-filter:blur(20px);z-index:900}
+#start{font-size:20px;width:42px;height:40px;padding:0;background:linear-gradient(135deg,#7956df,#168eae)}#tasks{display:flex;gap:5px;flex:1;overflow:auto}#tasks button{white-space:nowrap;font-size:12px}#clock{font-size:12px;text-align:right;color:var(--muted);min-width:78px}
+#menu{display:none;position:absolute;z-index:1000;left:12px;bottom:62px;width:min(390px,94vw);max-height:72vh;overflow:auto;padding:16px;border:1px solid var(--line);border-radius:18px;background:#10172cf5;backdrop-filter:blur(22px);box-shadow:0 20px 70px #000a}#menu.open{display:block}#menu h2{margin:3px 0 12px}#search{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#ffffff10;color:white;margin-bottom:12px}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{padding:12px;text-align:left;background:#ffffff0c;border:1px solid var(--line);border-radius:12px;cursor:pointer}.tile strong{display:block;margin-top:6px}
+.win{position:absolute;z-index:10;left:14%;top:12%;width:min(720px,82vw);height:min(470px,74vh);min-width:280px;min-height:190px;display:flex;flex-direction:column;overflow:hidden;resize:both;border:1px solid #a9b7e64a;border-radius:15px;background:var(--glass);backdrop-filter:blur(24px);box-shadow:0 24px 75px #000a}
+.win.active{border-color:var(--a);box-shadow:0 22px 80px #000b,0 0 0 1px #9a75ff55}.head{height:42px;flex-shrink:0;display:flex;align-items:center;gap:9px;padding:0 10px;background:linear-gradient(90deg,#282343,#15364a);cursor:move;touch-action:none}.head b{font-size:13px;flex:1}.head button{padding:3px 9px}.body{padding:16px;overflow:auto;flex:1}.muted{color:var(--muted);font-size:13px}.card{border:1px solid var(--line);border-radius:12px;background:#ffffff0b;padding:13px;margin:9px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}
+#toast{display:none;position:absolute;right:15px;bottom:66px;z-index:1200;padding:11px 14px;background:#151d35;border:1px solid var(--line);border-radius:10px}
+canvas{display:block;width:100%;height:100%;min-height:150px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(#14264a,#081225);touch-action:none}
+a{color:#9edfff}kbd{background:#ffffff18;border:1px solid var(--line);border-radius:5px;padding:2px 5px}
+@media(max-width:600px){#desk{padding:10px;gap:5px}.shortcut{width:72px}.win{left:3%!important;top:4%!important;width:94vw!important;height:84vh!important}.body{padding:11px}}
+</style></head>
+<body>
+<main id="desk">
+<div class="shortcut" tabindex="0" data-app="files"><i>📁</i><span>File Space</span></div>
+<div class="shortcut" tabindex="0" data-app="games"><i>🎮</i><span>Game Center</span></div>
+<div class="shortcut" tabindex="0" data-app="web"><i>🌐</i><span>Web & Cloud</span></div>
+<div class="shortcut" tabindex="0" data-app="settings"><i>⚙️</i><span>Settings</span></div>
+<div class="shortcut" tabindex="0" data-app="notes"><i>📝</i><span>Notes</span></div>
+<div class="shortcut" tabindex="0" data-app="pad"><i>🕹️</i><span>Controller</span></div>
+</main>
+<section id="menu"><h2>PlayTime</h2><input id="search" placeholder="Search apps…"><div class="tiles" id="tiles"></div><p class="muted">A browser-based console desktop concept.</p></section>
+<footer id="bar"><button id="start" aria-label="Start">◈</button><div id="tasks"></div><div id="clock"></div></footer><div id="toast"></div>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s),wins=[];let z=20,active=null,keys=new Set(),raf=0;
+const apps={
+files:['📁','File Space',`<h2>File Space</h2><p class="muted">This is a safe browser workspace. Web apps cannot browse protected PS4 storage, installed games, or system files.</p><div class="grid"><div class="card">🗂️ <b>Desktop</b><p class="muted">Your PlayTime shortcuts</p></div><div class="card">☁️ <b>Cloud Space</b><p class="muted">Online storage integrations can be added later.</p></div><div class="card">💾 <b>Browser Data</b><p class="muted">Preferences saved by this browser.</p></div></div>`],
+games:['🎮','Game Center',`<h2>Game Center</h2><p class="muted">Launch built-in browser games or try a cloud gaming service if the PS4 browser supports it.</p><div class="grid"><button class="tile" data-launch="runner">🟣 <strong>Neon Runner</strong><small class="muted">Playable mini-game</small></button><button class="tile" data-launch="web">☁️ <strong>Cloud Gaming</strong><small class="muted">Browse supported services</small></button></div><p class="muted">This web desktop cannot install or launch native PS4/PC games. Cloud services may not support the PS4 browser.</p>`],
+web:['🌐','Web & Cloud',`<h2>Web & Cloud</h2><div class="card"><b>Cloud gaming links</b><p><a target="_blank" rel="noopener" href="https://www.xbox.com/play">Xbox Cloud Gaming</a></p><p><a target="_blank" rel="noopener" href="https://www.nvidia.com/geforce-now/">GeForce NOW</a></p><p class="muted">These services have their own device, region, account and subscription requirements. PS4 browser compatibility is not guaranteed.</p></div><button id="searchWeb">Open web search</button>`],
+settings:['⚙️','Settings',`<h2>Desktop Settings</h2><div class="card"><label>Accent color <input id="accent" type="color" value="#9a75ff"></label></div><div class="card"><label><input type="checkbox" id="sound"> Enable interface sounds (future option)</label></div><p class="muted">Your accent preference is saved in this browser.</p><button id="reset">Reset preferences</button>`],
+notes:['📝','Notes',`<h2>Notes</h2><p class="muted">Saved locally in this browser.</p><textarea id="noteText" style="width:100%;height:65%;min-height:190px;background:#ffffff10;color:white;border:1px solid var(--line);border-radius:10px;padding:12px" placeholder="Write a note…"></textarea>`],
+pad:['🕹️','Controller Setup',`<h2>Controller Setup</h2><div class="card" id="padStatus">Waiting for a controller…</div><p class="muted">Connect your DualShock 4 to the console. Press a button and check whether the browser exposes it to this page.</p><p>Keyboard: <kbd>F1</kbd> Start · <kbd>Esc</kbd> close Start · <kbd>Alt</kbd>+<kbd>Tab</kbd> switch windows</p><p class="muted">Gamepad and pointer APIs may be limited in the PS4 browser.</p>`],
+runner:['🟣','Neon Runner',`<div style="height:100%;display:flex;flex-direction:column;gap:9px"><div><h2 style="margin:0">Neon Runner</h2><span class="muted">Move with ← → / A D or the left stick. Avoid pink blocks.</span></div><div style="flex:1;min-height:180px"><canvas id="game"></canvas></div><div><b id="score">Score: 0</b> <button id="restart">Restart</button></div></div>`]
+};
+function toast(s){let t=$('#toast');t.textContent=s;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2300)}
+function focus(w){wins.forEach(x=>x.classList.remove('active'));w.classList.add('active');w.style.zIndex=++z;active=w}
+function launch(id){if(!apps[id])return;let old=wins.find(w=>w.dataset.app===id);if(old){old.style.display='flex';focus(old);return}
+let a=apps[id],w=document.createElement('section');w.className='win active';w.dataset.app=id;w.style.zIndex=++z;w.innerHTML='<div class="head"><span>'+a[0]+'</span><b>'+a[1]+'</b><button data-a="min">—</button><button data-a="max">□</button><button data-a="close">×</button></div><div class="body">'+a[2]+'</div>';document.body.append(w);wins.push(w);focus(w);
+let h=w.querySelector('.head'),drag=false,sx=0,sy=0,ox=0,oy=0;
+h.addEventListener('pointerdown',e=>{if(e.target.tagName==='BUTTON'||w.dataset.max==='1')return;drag=true;sx=e.clientX;sy=e.clientY;let r=w.getBoundingClientRect();ox=r.left;oy=r.top;h.setPointerCapture(e.pointerId)});
+h.addEventListener('pointermove',e=>{if(drag){w.style.left=Math.max(0,ox+e.clientX-sx)+'px';w.style.top=Math.max(0,oy+e.clientY-sy)+'px'}});
+h.addEventListener('pointerup',()=>drag=false);
+w.addEventListener('pointerdown',()=>focus(w));
+w.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{let act=b.dataset.a;if(act==='close'){w.remove();wins.splice(wins.indexOf(w),1);if(w._stop)w._stop();let tb=$('[data-task="'+id+'"]');if(tb)tb.remove()}if(act==='min')w.style.display='none';if(act==='max'){if(w.dataset.max==='1'){let p=(w.dataset.prev||'').split('|');[w.style.left,w.style.top,w.style.width,w.style.height]=p;w.dataset.max='0'}else{w.dataset.prev=[w.style.left,w.style.top,w.style.width,w.style.height].join('|');Object.assign(w.style,{left:'1%',top:'1%',width:'98%',height:'96%'});w.dataset.max='1'}}});
+let task=document.createElement('button');task.dataset.task=id;task.textContent=a[0]+' '+a[1];$('#tasks').append(task);task.onclick=()=>{w.style.display='flex';focus(w)};
+if(id==='notes'){let n=w.querySelector('#noteText');n.value=localStorage.getItem('pt_notes')||'';n.oninput=()=>localStorage.setItem('pt_notes',n.value)}
+if(id==='settings'){let c=w.querySelector('#accent');c.value=localStorage.getItem('pt_accent')||'#9a75ff';document.documentElement.style.setProperty('--a',c.value);c.oninput=()=>{document.documentElement.style.setProperty('--a',c.value);localStorage.setItem('pt_accent',c.value)};w.querySelector('#reset').onclick=()=>{localStorage.removeItem('pt_accent');localStorage.removeItem('pt_notes');location.reload()}}
+if(id==='pad')pollPad(w);
+if(id==='web')w.querySelector('#searchWeb').onclick=()=>window.open('https://www.google.com','_blank');
+w.querySelectorAll('[data-launch]').forEach(b=>b.onclick=()=>launch(b.dataset.launch));
+if(id==='runner')runGame(w);
+}
+function pollPad(w){let e=w.querySelector('#padStatus');let tick=()=>{let p=[...(navigator.getGamepads?.()||[])].find(Boolean);e.textContent=p?p.id+' · '+p.buttons.length+' buttons · '+p.axes.length+' axes':'No gamepad reported. Press a controller button to wake it.'};tick();w._timer=setInterval(tick,500)}
+function runGame(w){let c=w.querySelector('#game'),ctx=c.getContext('2d'),score=0,x=.5,blocks=[],alive=true,last=0;function size(){let r=c.getBoundingClientRect();c.width=Math.max(1,r.width*devicePixelRatio);c.height=Math.max(1,r.height*devicePixelRatio);ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}size();let resize=()=>size();window.addEventListener('resize',resize);w._stop=()=>{alive=false;window.removeEventListener('resize',resize);cancelAnimationFrame(raf)};
+function frame(t){if(!alive)return;let dt=Math.min(.04,(t-last)/1000||.016);last=t;let W=c.clientWidth,H=c.clientHeight,p=[...(navigator.getGamepads?.()||[])].find(Boolean),axis=p?.axes?.[0]||0;if(keys.has('ArrowLeft')||keys.has('a'))x-=dt*1.5;if(keys.has('ArrowRight')||keys.has('d'))x+=dt*1.5;x+=axis*dt*1.5;x=Math.max(.04,Math.min(.96,x));if(Math.random()<dt*.9)blocks.push({x:Math.random()*W,y:-20,s:15+Math.random()*16});blocks.forEach(b=>b.y+=dt*155);blocks=blocks.filter(b=>b.y<H+25);ctx.clearRect(0,0,W,H);let px=x*W,py=H-25;ctx.fillStyle='#39dfff';ctx.shadowBlur=17;ctx.shadowColor='#39dfff';ctx.fillRect(px-9,py-9,18,18);ctx.shadowBlur=0;ctx.fillStyle='#ff5b9c';for(let b of blocks){ctx.fillRect(b.x,b.y,b.s,b.s);if(Math.abs(px-b.x-b.s/2)<16&&Math.abs(py-b.y-b.s/2)<16){alive=false;toast('Game over · Score '+Math.floor(score))}}score+=dt*10;w.querySelector('#score').textContent='Score: '+Math.floor(score);if(alive)raf=requestAnimationFrame(frame)}
+raf=requestAnimationFrame(frame);w.querySelector('#restart').onclick=()=>{w._stop();w.remove();wins.splice(wins.indexOf(w),1);let t=$('[data-task="runner"]');if(t)t.remove();launch('runner')}
+}
+$('#desk').querySelectorAll('.shortcut').forEach(s=>{s.onclick=()=>launch(s.dataset.app);s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();launch(s.dataset.app)}}});
+$('#tiles').innerHTML=Object.entries(apps).map(([id,a])=>'<button class="tile" data-id="'+id+'">'+a[0]+'<strong>'+a[1]+'</strong></button>').join('');
+$('#tiles').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{$('#menu').classList.remove('open');launch(b.dataset.id)});
+$('#search').oninput=e=>$('#tiles').querySelectorAll('[data-id]').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(e.target.value.toLowerCase())?'':'none');
+$('#start').onclick=()=>$('#menu').classList.toggle('open');
+window.addEventListener('keydown',e=>{keys.add(e.key);if(e.key==='F1'){e.preventDefault();$('#menu').classList.toggle('open')}if(e.key==='Escape')$('#menu').classList.remove('open');if(e.altKey&&e.key==='Tab'){e.preventDefault();let v=wins.filter(w=>w.style.display!=='none');if(v.length)focus(v[(v.indexOf(active)+1)%v.length])}});
+window.addEventListener('keyup',e=>keys.delete(e.key));
+function clock(){let d=new Date();$('#clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' · '+d.toLocaleDateString()}clock();setInterval(clock,1000);
+let cx=innerWidth/2,cy=innerHeight/2,cur=document.createElement('div');cur.style.cssText='position:absolute;z-index:2000;width:15px;height:15px;border:2px solid white;border-radius:50%;pointer-events:none;display:none;box-shadow:0 0 0 3px #9a75ff88';document.body.append(cur);
+function gamepad(){let p=[...(navigator.getGamepads?.()||[])].find(Boolean);if(p){let dx=p.axes[0]||0,dy=p.axes[1]||0;if(Math.abs(dx)>.18||Math.abs(dy)>.18){cx=Math.max(0,Math.min(innerWidth,cx+dx*8));cy=Math.max(0,Math.min(innerHeight,cy+dy*8));cur.style.display='block';cur.style.left=cx+'px';cur.style.top=cy+'px'}if(p.buttons[0]?.pressed){let el=document.elementFromPoint(cx,cy);if(el?.closest('button,.shortcut'))el.click()}}requestAnimationFrame(gamepad)}gamepad();
+let accent=localStorage.getItem('pt_accent');if(accent)document.documentElement.style.setProperty('--a',accent);
+toast('Welcome to PlayTime. Open Start to explore.');
+})();
+</script></body></html>

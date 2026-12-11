@@ -116,7 +116,7 @@ body{background:#050817}#desk{display:none}
 /* Real-time 3D NOVA viewport */
 .nd-avatar{width:min(64%,520px)!important;height:96%!important;max-height:850px;aspect-ratio:auto!important;position:relative;overflow:visible}
 #nova3d{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
-#nova3d canvas{display:block;width:100%;height:100%;outline:none}
+#nova3d canvas{display:block;width:100%;height:100%;outline:none}#nova2d{position:absolute;inset:0}#novaRenderStatus{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);white-space:nowrap;font-size:10px;letter-spacing:.4px;color:#b9c9ee;background:#090d1dbb;border:1px solid #9a75ff55;border-radius:20px;padding:5px 10px;pointer-events:none}
 .nd-avatar svg{display:none!important}
 #nova3d .nova3d-error{position:absolute;inset:40% 5% auto;text-align:center;color:#ffcedf;font-size:12px}
 @media(max-width:900px){.nd-avatar{width:76%!important;height:94%!important}}
@@ -139,7 +139,7 @@ body{background:#050817}#desk{display:none}
   <div class="nd-topline"><span>PERSONAL COMMAND DECK</span><span class="nd-time" id="ndTime">--:--<small>LOCAL TIME</small></span></div>
   <div class="nd-stage"><div class="nd-planet"></div>
    <div class="nd-avatar" aria-label="NOVA avatar concept">
-    <div id="nova3d" aria-label="Interactive real-time 3D NOVA avatar"></div>
+    <div id="nova3d" aria-label="NOVA avatar viewport"><canvas id="nova2d" aria-label="Animated NOVA compatibility fallback"></canvas><div id="novaRenderStatus" class="nova-render-status">Starting character renderer…</div></div>
    </div><div class="nd-caption">NOVA · YOUR PERSONAL AI COMPANION</div>
   </div>
  </section>
@@ -284,11 +284,43 @@ let accent=localStorage.getItem('pt_accent');if(accent)document.documentElement.
 toast('Welcome to PlayTime. Open Start to explore.');
 })();
 </script>
+<script>
+(()=>{const host=document.getElementById('nova3d'),c=document.getElementById('nova2d'),status=document.getElementById('novaRenderStatus');if(!host||!c)return;const ctx=c.getContext('2d');if(!ctx){if(status)status.textContent='NOVA visual preview unavailable';return}
+let x=0,y=0,drag=false,px=0,py=0,walk=0;const resize=()=>{const r=host.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);c.width=Math.max(1,Math.round(r.width*d));c.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0)};new ResizeObserver(resize).observe(host);resize();
+const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()};
+function draw(t){const w=host.clientWidth,h=host.clientHeight;if(!w||!h){requestAnimationFrame(draw);return}ctx.clearRect(0,0,w,h);const scale=Math.min(w/390,h/690),cx=w/2+x,base=h*.94+y;ctx.save();ctx.translate(cx,base);ctx.scale(scale,scale);
+let glow=ctx.createRadialGradient(0,-310,20,0,-310,210);glow.addColorStop(0,'#9a66ff38');glow.addColorStop(1,'#9a66ff00');ctx.fillStyle=glow;ctx.beginPath();ctx.arc(0,-310,210,0,Math.PI*2);ctx.fill();
+ctx.fillStyle='#9c69ff38';ctx.shadowColor='#a56cff';ctx.shadowBlur=22;ctx.beginPath();ctx.ellipse(0,-4,64,10,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+const swing=Math.sin(t*7)*.09*(walk?1:.15), bob=Math.abs(Math.sin(t*7))*3;
+function limb(x1,y1,x2,y2,width,color,angle=0){ctx.save();ctx.translate(x1,y1);ctx.rotate(angle);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(x2-x1,y2-y1);ctx.stroke();ctx.restore()}
+ctx.translate(0,-bob);
+limb(-30,-390,-53,-255,24,'#39275f',-swing);limb(30,-390,54,-255,24,'#39275f',swing);
+limb(-53,-255,-48,-220,17,'#e9bfd0',-swing);limb(54,-255,48,-220,17,'#e9bfd0',swing);
+ctx.fillStyle='#211a3d';rr(-40,-230,34,130,15);rr(6,-230,34,130,15);
+ctx.fillStyle='#8b61c9';rr(-39,-112,32,16,6);rr(7,-112,32,16,6);
+ctx.fillStyle='#15182f';rr(-42,-105,39,90,12);rr(4,-105,39,90,12);
+ctx.fillStyle='#66dfff';rr(-39,-22,35,5,3);rr(7,-22,35,5,3);
+ctx.fillStyle='#211638';ctx.beginPath();ctx.moveTo(-47,-440);ctx.quadraticCurveTo(0,-465,47,-440);ctx.lineTo(39,-280);ctx.quadraticCurveTo(0,-255,-39,-280);ctx.closePath();ctx.fill();
+let suit=ctx.createLinearGradient(-40,-430,40,-290);suit.addColorStop(0,'#a06be8');suit.addColorStop(.5,'#30204e');suit.addColorStop(1,'#171b37');ctx.fillStyle=suit;ctx.beginPath();ctx.moveTo(-37,-430);ctx.quadraticCurveTo(0,-455,37,-430);ctx.lineTo(48,-315);ctx.quadraticCurveTo(0,-285,-48,-315);ctx.closePath();ctx.fill();
+ctx.strokeStyle='#72dfff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-424);ctx.lineTo(0,-320);ctx.stroke();
+ctx.fillStyle='#e9bdcd';rr(-10,-474,20,38,8);
+ctx.fillStyle='#eac4d2';ctx.beginPath();ctx.ellipse(0,-520,40,52,0,0,Math.PI*2);ctx.fill();
+ctx.fillStyle='#17152c';ctx.beginPath();ctx.ellipse(0,-548,45,32,0,Math.PI,Math.PI*2);ctx.lineTo(43,-475);ctx.quadraticCurveTo(27,-493,31,-542);ctx.quadraticCurveTo(0,-560,-31,-542);ctx.lineTo(-38,-472);ctx.quadraticCurveTo(-53,-520,-45,-548);ctx.fill();
+ctx.strokeStyle='#673ca3';ctx.lineWidth=13;ctx.lineCap='round';for(let i=0;i<7;i++){let xx=-34+i*11;ctx.beginPath();ctx.moveTo(xx,-548);ctx.bezierCurveTo(xx-10,-510,xx+9,-476,xx+(i-3)*2,-432);ctx.stroke()}
+ctx.fillStyle='#39245f';ctx.beginPath();ctx.ellipse(-15,-520,5,3,0,0,Math.PI*2);ctx.ellipse(15,-520,5,3,0,0,Math.PI*2);ctx.fill();
+ctx.fillStyle='#f4dce9';ctx.beginPath();ctx.ellipse(-15,-520,2,2,0,0,Math.PI*2);ctx.ellipse(15,-520,2,2,0,0,Math.PI*2);ctx.fill();
+ctx.strokeStyle='#a95e87';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-6,-499);ctx.quadraticCurveTo(0,-495,6,-499);ctx.stroke();
+ctx.restore();requestAnimationFrame(draw)}
+host.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;host.setPointerCapture(e.pointerId)});host.addEventListener('pointermove',e=>{if(drag){x=Math.max(-70,Math.min(70,x+e.clientX-px));y=Math.max(-35,Math.min(35,y+e.clientY-py));px=e.clientX;py=e.clientY;walk=1}});host.addEventListener('pointerup',()=>{drag=false;walk=0});host.addEventListener('pointercancel',()=>{drag=false;walk=0});
+if(status)status.textContent='2D compatibility mode · 3D needs WebGL';draw(0);
+})();
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
 (()=>{
  const host=document.getElementById('nova3d'); if(!host)return;
  try{
+  const status=document.getElementById("novaRenderStatus");if(status)status.remove();host.innerHTML="";
   const scene=new THREE.Scene();
   const camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,2.65,9.4);camera.lookAt(0,1.65,0);
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;host.appendChild(renderer.domElement);
@@ -328,7 +360,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.m
   let x=0,z=0,drag=false,px=0,py=0,walk=0;host.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;host.setPointerCapture(e.pointerId)});host.addEventListener('pointermove',e=>{if(!drag)return;x=THREE.MathUtils.clamp(x+(e.clientX-px)*.009,-1.2,1.2);z=THREE.MathUtils.clamp(z+(e.clientY-py)*.006,-.5,.7);px=e.clientX;py=e.clientY});host.addEventListener('pointerup',()=>drag=false);host.addEventListener('pointercancel',()=>drag=false);
   const keys=new Set();window.addEventListener('keydown',e=>{if(['w','a','s','d','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key.toLowerCase()))keys.add(e.key.toLowerCase())});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
   const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime(),dt=Math.min(clock.getDelta(),.04);let mx=0,mz=0;if(keys.has('a')||keys.has('arrowleft'))mx-=1;if(keys.has('d')||keys.has('arrowright'))mx+=1;if(keys.has('w')||keys.has('arrowup'))mz-=1;if(keys.has('s')||keys.has('arrowdown'))mz+=1;const moving=mx!==0||mz!==0;if(moving){const v=keys.has('shift')?2.4:1.35;x=THREE.MathUtils.clamp(x+mx*v*dt,-1.25,1.25);z=THREE.MathUtils.clamp(z+mz*v*dt,-.55,.65);walk+=dt*9;root.rotation.y=THREE.MathUtils.lerp(root.rotation.y,Math.atan2(mx,mz)+Math.PI,dt*5)}root.position.set(x,Math.abs(Math.sin(t*2))*.025,z);torso.rotation.z=Math.sin(t*1.2)*.018;head.rotation.y=Math.sin(t*.55)*.08;head.rotation.x=Math.sin(t*.8)*.025;arms.forEach((a,i)=>{a.rotation.x=moving?Math.sin(walk+(i?Math.PI:0))*.48:Math.sin(t*.8+i)*.035});legs.forEach((l,i)=>{l.rotation.x=moving?Math.sin(walk+(i?Math.PI:0))*.62:Math.sin(t*.8+i)*.012});renderer.render(scene,camera)}animate();
- }catch(err){host.innerHTML='<div class="nova3d-error">3D graphics could not initialize in this browser. Try a WebGL-compatible browser or device.</div>';console.error(err)}
+ }catch(err){const status=document.getElementById('novaRenderStatus');if(status)status.textContent='2D compatibility mode · WebGL unavailable';console.warn('NOVA 3D unavailable; keeping animated 2D fallback.',err)}
 })();
 </script>
 </body></html>

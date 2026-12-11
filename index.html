@@ -18,7 +18,7 @@ button,input,textarea{font:inherit}button{color:inherit;background:#ffffff12;bor
 .win.active{border-color:var(--a);box-shadow:0 22px 80px #000b,0 0 0 1px #9a75ff55}.head{height:42px;flex-shrink:0;display:flex;align-items:center;gap:9px;padding:0 10px;background:linear-gradient(90deg,#282343,#15364a);cursor:move;touch-action:none}.head b{font-size:13px;flex:1}.head button{padding:3px 9px}.body{padding:16px;overflow:auto;flex:1}.muted{color:var(--muted);font-size:13px}.card{border:1px solid var(--line);border-radius:12px;background:#ffffff0b;padding:13px;margin:9px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}
 #toast{display:none;position:absolute;right:15px;bottom:66px;z-index:1200;padding:11px 14px;background:#151d35;border:1px solid var(--line);border-radius:10px}
 canvas{display:block;width:100%;height:100%;min-height:150px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(#14264a,#081225);touch-action:none}
-a{color:#9edfff}kbd{background:#ffffff18;border:1px solid var(--line);border-radius:5px;padding:2px 5px}
+#mouseHint{position:fixed;right:12px;top:12px;z-index:1500;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#090d1edb;color:var(--muted);font-size:12px;pointer-events:none}a{color:#9edfff}kbd{background:#ffffff18;border:1px solid var(--line);border-radius:5px;padding:2px 5px}
 @media(max-width:600px){#desk{padding:10px;gap:5px}.shortcut{width:72px}.win{left:3%!important;top:4%!important;width:94vw!important;height:84vh!important}.body{padding:11px}}
 </style></head>
 <body>
@@ -31,9 +31,10 @@ a{color:#9edfff}kbd{background:#ffffff18;border:1px solid var(--line);border-rad
 <div class="shortcut" tabindex="0" data-app="pad"><i>🕹️</i><span>Controller</span></div>
 </main>
 <section id="menu"><h2>PlayTime</h2><input id="search" placeholder="Search apps…"><div class="tiles" id="tiles"></div><p class="muted">A browser-based console desktop concept.</p></section>
-<footer id="bar"><button id="start" aria-label="Start">◈</button><div id="tasks"></div><div id="clock"></div></footer><div id="toast"></div>
+<footer id="bar"><button id="start" aria-label="Start">◈</button><div id="tasks"></div><div id="clock"></div></footer><div id="toast"></div><div id="mouseHint">Mouse: move to test · Keyboard: press a key</div>
 <script>
 (()=>{'use strict';
+document.body.tabIndex=0;window.addEventListener('load',()=>document.body.focus());
 const $=s=>document.querySelector(s),wins=[];let z=20,active=null,keys=new Set(),raf=0;
 const apps={
 files:['📁','File Space',`<h2>File Space</h2><p class="muted">This is a safe browser workspace. Web apps cannot browse protected PS4 storage, installed games, or system files.</p><div class="grid"><div class="card">🗂️ <b>Desktop</b><p class="muted">Your PlayTime shortcuts</p></div><div class="card">☁️ <b>Cloud Space</b><p class="muted">Online storage integrations can be added later.</p></div><div class="card">💾 <b>Browser Data</b><p class="muted">Preferences saved by this browser.</p></div></div>`],
@@ -52,6 +53,7 @@ let h=w.querySelector('.head'),drag=false,sx=0,sy=0,ox=0,oy=0;
 h.addEventListener('pointerdown',e=>{if(e.target.tagName==='BUTTON'||w.dataset.max==='1')return;drag=true;sx=e.clientX;sy=e.clientY;let r=w.getBoundingClientRect();ox=r.left;oy=r.top;h.setPointerCapture(e.pointerId)});
 h.addEventListener('pointermove',e=>{if(drag){w.style.left=Math.max(0,ox+e.clientX-sx)+'px';w.style.top=Math.max(0,oy+e.clientY-sy)+'px'}});
 h.addEventListener('pointerup',()=>drag=false);
+if(!('PointerEvent' in window)){h.addEventListener('mousedown',e=>{if(e.target.tagName==='BUTTON'||w.dataset.max==='1')return;drag=true;sx=e.clientX;sy=e.clientY;let r=w.getBoundingClientRect();ox=r.left;oy=r.top});window.addEventListener('mousemove',e=>{if(drag){w.style.left=Math.max(0,ox+e.clientX-sx)+'px';w.style.top=Math.max(0,oy+e.clientY-sy)+'px'}});window.addEventListener('mouseup',()=>drag=false)}
 w.addEventListener('pointerdown',()=>focus(w));
 w.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{let act=b.dataset.a;if(act==='close'){w.remove();wins.splice(wins.indexOf(w),1);if(w._stop)w._stop();let tb=$('[data-task="'+id+'"]');if(tb)tb.remove()}if(act==='min')w.style.display='none';if(act==='max'){if(w.dataset.max==='1'){let p=(w.dataset.prev||'').split('|');[w.style.left,w.style.top,w.style.width,w.style.height]=p;w.dataset.max='0'}else{w.dataset.prev=[w.style.left,w.style.top,w.style.width,w.style.height].join('|');Object.assign(w.style,{left:'1%',top:'1%',width:'98%',height:'96%'});w.dataset.max='1'}}});
 let task=document.createElement('button');task.dataset.task=id;task.textContent=a[0]+' '+a[1];$('#tasks').append(task);task.onclick=()=>{w.style.display='flex';focus(w)};
@@ -75,6 +77,7 @@ $('#start').onclick=()=>$('#menu').classList.toggle('open');
 window.addEventListener('keydown',e=>{keys.add(e.key);if(e.key==='F1'){e.preventDefault();$('#menu').classList.toggle('open')}if(e.key==='Escape')$('#menu').classList.remove('open');if(e.altKey&&e.key==='Tab'){e.preventDefault();let v=wins.filter(w=>w.style.display!=='none');if(v.length)focus(v[(v.indexOf(active)+1)%v.length])}});
 window.addEventListener('keyup',e=>keys.delete(e.key));
 function clock(){let d=new Date();$('#clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' · '+d.toLocaleDateString()}clock();setInterval(clock,1000);
+window.addEventListener('mousemove',e=>{let hint=$('#mouseHint');if(hint)hint.textContent='Mouse detected · '+Math.round(e.clientX)+', '+Math.round(e.clientY)});window.addEventListener('keydown',e=>{let hint=$('#mouseHint');if(hint)hint.textContent='Keyboard detected · '+e.key});
 let cx=innerWidth/2,cy=innerHeight/2,cur=document.createElement('div');cur.style.cssText='position:absolute;z-index:2000;width:15px;height:15px;border:2px solid white;border-radius:50%;pointer-events:none;display:none;box-shadow:0 0 0 3px #9a75ff88';document.body.append(cur);
 function gamepad(){let p=[...(navigator.getGamepads?.()||[])].find(Boolean);if(p){let dx=p.axes[0]||0,dy=p.axes[1]||0;if(Math.abs(dx)>.18||Math.abs(dy)>.18){cx=Math.max(0,Math.min(innerWidth,cx+dx*8));cy=Math.max(0,Math.min(innerHeight,cy+dy*8));cur.style.display='block';cur.style.left=cx+'px';cur.style.top=cy+'px'}if(p.buttons[0]?.pressed){let el=document.elementFromPoint(cx,cy);if(el?.closest('button,.shortcut'))el.click()}}requestAnimationFrame(gamepad)}gamepad();
 let accent=localStorage.getItem('pt_accent');if(accent)document.documentElement.style.setProperty('--a',accent);

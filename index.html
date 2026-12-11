@@ -35,10 +35,10 @@ body{background:#050817}#desk{display:none}
 .nd-time{position:absolute;right:6px;top:5px;text-align:right;color:#dbe5ff;font-size:18px;letter-spacing:0}.nd-time small{display:block;font-size:10px;color:#9baad1;margin-top:4px}
 .nd-stage{position:relative;width:min(100%,720px);height:min(78vh,760px);display:flex;align-items:center;justify-content:center}
 .nd-planet{position:absolute;width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8dfff 0,#3378bd 15%,#16366f 37%,#07152f 62%,transparent 70%);filter:drop-shadow(0 0 40px #328bff88);opacity:.48;transform:translate(18%,15%)}
-.nd-orbit{position:absolute;width:88%;height:68%;border:1px solid #a78bff66;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 20px #7c50ff33}.nd-orbit.two{width:100%;height:80%;transform:rotate(28deg);border-color:#42d5ff44}
+
 .nd-avatar{position:relative;width:min(68%,390px);height:88%;max-height:640px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 12px 38px #8a4cff66)}
-.nd-avatar svg{width:100%;height:100%;overflow:visible}.nd-heart{position:absolute;left:50%;top:59%;width:42px;height:42px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff 0,#f4caff 18%,#c17cff 40%,#8d46ff55 70%,transparent 75%);box-shadow:0 0 18px #e2aaff,0 0 45px #9d50ff;animation:heartPulse 2.4s ease-in-out infinite}
-@keyframes heartPulse{50%{transform:translate(-50%,-50%) scale(1.22);opacity:.78}}
+.nd-avatar svg{width:100%;height:100%;overflow:visible}
+}
 .nd-caption{position:absolute;bottom:1px;left:10%;right:10%;text-align:center;border:1px solid #9e83ff88;border-radius:30px;padding:10px;background:#100c2ac9;box-shadow:0 0 25px #8c51ff55;color:#e9dcff;font-size:12px}
 .nd-right{display:flex;flex-direction:column;gap:14px;min-width:0;padding-top:40px}.nd-panel{border:1px solid #7796ff77;border-radius:19px;background:linear-gradient(145deg,#090f27ef,#0b1530d9);box-shadow:0 18px 55px #0008,0 0 28px #5c46ff22;backdrop-filter:blur(18px);overflow:hidden}
 .nd-panelhead{display:flex;align-items:center;gap:10px;padding:15px 18px;border-bottom:1px solid #a58cff55;font-size:17px;font-weight:700}.nd-online{font-size:11px;color:#42efc2;font-weight:500}
@@ -68,7 +68,7 @@ body{background:#050817}#desk{display:none}
 @keyframes novaSpark{from{opacity:.48}to{opacity:1}}
 @keyframes novaOrbit{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @keyframes novaBreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
-@media(prefers-reduced-motion:reduce){.nd-avatar,.nd-avatar *,.nd-heart{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.nd-avatar,.nd-avatar *,}
 
 </style></head>
 <body>
@@ -86,14 +86,14 @@ body{background:#050817}#desk{display:none}
  </aside>
  <section class="nd-center">
   <div class="nd-topline"><span>PERSONAL COMMAND DECK</span><span class="nd-time" id="ndTime">--:--<small>LOCAL TIME</small></span></div>
-  <div class="nd-stage"><div class="nd-planet"></div><div class="nd-orbit"></div><div class="nd-orbit two"></div>
+  <div class="nd-stage"><div class="nd-planet"></div>
    <div class="nd-avatar" aria-label="NOVA avatar concept">
     <svg viewBox="0 0 420 650" role="img" aria-label="Stylized holographic feminine AI avatar">
      <defs>
       <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d5ff"/><stop offset=".35" stop-color="#a56bff"/><stop offset=".72" stop-color="#47247f"/><stop offset="1" stop-color="#151a48"/></linearGradient>
       <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe4df"/><stop offset=".55" stop-color="#c98db5"/><stop offset="1" stop-color="#744b9d"/></linearGradient>
       <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b88cff"/><stop offset=".4" stop-color="#29205d"/><stop offset="1" stop-color="#0b1839"/></linearGradient>
-      <radialGradient id="glow"><stop stop-color="#fff"/><stop offset=".25" stop-color="#e6b8ff"/><stop offset="1" stop-color="#8d44ff" stop-opacity="0"/></radialGradient>
+      
      </defs>
      <ellipse cx="210" cy="606" rx="170" ry="30" fill="#9b61ff" opacity=".2"/>
      <g class="nova-body"><path d="M70 650 Q50 500 110 420 Q145 385 210 390 Q285 380 325 430 Q385 505 360 650Z" fill="url(#suit)" stroke="#bd8aff" stroke-width="3"/>
@@ -111,9 +111,9 @@ body{background:#050817}#desk{display:none}
      <g class="nova-particles" fill="#e9c8ff"><circle cx="90" cy="140" r="4"/><circle cx="320" cy="120" r="3"/><circle cx="73" cy="330" r="3"/><circle cx="348" cy="360" r="4"/><circle cx="135" cy="520" r="3"/><circle cx="290" cy="560" r="3"/></g>
      <path class="nova-ring" d="M70 185 Q10 70 150 20 Q265 -20 340 80 Q390 160 340 250" fill="none" stroke="#a66bff" stroke-width="2" opacity=".85"/>
      <path class="nova-ring r2" d="M45 270 Q-5 120 125 48 M330 45 Q435 130 375 290" fill="none" stroke="#54dfff" stroke-width="2" opacity=".55"/>
-     <circle cx="210" cy="385" r="45" fill="url(#glow)"/>
-    </svg><div class="nd-heart"></div>
-   </div><div class="nd-caption">✦ YOUR PERSONAL AI COMPANION · NOVA ✦</div>
+     
+    </svg>
+   </div><div class="nd-caption">NOVA · YOUR PERSONAL AI COMPANION</div>
   </div>
  </section>
  <aside class="nd-right">

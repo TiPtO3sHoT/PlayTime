@@ -287,7 +287,7 @@ toast('Welcome to PlayTime. Open Start to explore.');
 <script>
 (()=>{const host=document.getElementById('nova3d'),c=document.getElementById('nova2d'),status=document.getElementById('novaRenderStatus');if(!host||!c)return;const ctx=c.getContext('2d');if(!ctx){if(status)status.textContent='NOVA visual preview unavailable';return}
 let x=0,y=0,drag=false,px=0,py=0,walk=0;const resize=()=>{const r=host.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);c.width=Math.max(1,Math.round(r.width*d));c.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0)};new ResizeObserver(resize).observe(host);resize();
-const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()};
+const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();ctx.fill()};
 function draw(t){const w=host.clientWidth,h=host.clientHeight;if(!w||!h){requestAnimationFrame(draw);return}ctx.clearRect(0,0,w,h);const scale=Math.min(w/390,h/690),cx=w/2+x,base=h*.94+y;ctx.save();ctx.translate(cx,base);ctx.scale(scale,scale);
 let glow=ctx.createRadialGradient(0,-310,20,0,-310,210);glow.addColorStop(0,'#9a66ff38');glow.addColorStop(1,'#9a66ff00');ctx.fillStyle=glow;ctx.beginPath();ctx.arc(0,-310,210,0,Math.PI*2);ctx.fill();
 ctx.fillStyle='#9c69ff38';ctx.shadowColor='#a56cff';ctx.shadowBlur=22;ctx.beginPath();ctx.ellipse(0,-4,64,10,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;

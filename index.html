@@ -29,6 +29,7 @@ canvas{display:block;width:100%;height:100%;min-height:150px;border:1px solid va
 <div class="shortcut" tabindex="0" data-app="settings"><i>⚙️</i><span>Settings</span></div>
 <div class="shortcut" tabindex="0" data-app="notes"><i>📝</i><span>Notes</span></div>
 <div class="shortcut" tabindex="0" data-app="pad"><i>🕹️</i><span>Controller</span></div>
+<div class="shortcut" tabindex="0" data-app="diagnostics"><i>🧪</i><span>Hardware Test</span></div>
 </main>
 <section id="menu"><h2>PlayTime</h2><input id="search" placeholder="Search apps…"><div class="tiles" id="tiles"></div><p class="muted">A browser-based console desktop concept.</p></section>
 <footer id="bar"><button id="start" aria-label="Start">◈</button><div id="tasks"></div><div id="clock"></div></footer><div id="toast"></div><div id="mouseHint">Mouse: move to test · Keyboard: press a key</div>
@@ -43,6 +44,7 @@ web:['🌐','Web & Cloud',`<h2>Web & Cloud</h2><div class="card"><b>Cloud gaming
 settings:['⚙️','Settings',`<h2>Desktop Settings</h2><div class="card"><label>Accent color <input id="accent" type="color" value="#9a75ff"></label></div><div class="card"><label><input type="checkbox" id="sound"> Enable interface sounds (future option)</label></div><p class="muted">Your accent preference is saved in this browser.</p><button id="reset">Reset preferences</button>`],
 notes:['📝','Notes',`<h2>Notes</h2><p class="muted">Saved locally in this browser.</p><textarea id="noteText" style="width:100%;height:65%;min-height:190px;background:#ffffff10;color:white;border:1px solid var(--line);border-radius:10px;padding:12px" placeholder="Write a note…"></textarea>`],
 pad:['🕹️','Controller Setup',`<h2>Controller Setup</h2><div class="card" id="padStatus">Use the DualShock 4 left stick to move the PS4 browser cursor and X to select. Use the D-pad to move between page controls. The standard PS4 browser does not pass USB/Bluetooth mouse movement to web pages.</div><p class="muted">The PS4 browser controls its own pointer with the DualShock 4; web pages may not receive raw controller data through the Gamepad API. Use the left stick to point, X to select, and D-pad to navigate focused controls.</p><p>Keyboard: <kbd>F1</kbd> Start · <kbd>Esc</kbd> close Start · <kbd>Tab</kbd> next control · <kbd>Enter</kbd> select</p><p class="muted">Gamepad and pointer APIs may be limited in the PS4 browser.</p>`],
+diagnostics:['🧪','Hardware Diagnostic',`<h2>PlayTime Hardware Diagnostic</h2><p class="muted">Tests run inside this browser. Results describe browser capabilities, not unrestricted access to the PS4 hardware.</p><div class="card"><b>Console / browser information</b><div id="diagDevice" class="muted">Collecting information…</div></div><div class="grid" id="diagResults"><div class="card" data-test="webgl1">WebGL 1 <b>Not tested</b></div><div class="card" data-test="webgl2">WebGL 2 <b>Not tested</b></div><div class="card" data-test="webgpu">WebGPU <b>Not tested</b></div><div class="card" data-test="wasm">WebAssembly <b>Not tested</b></div><div class="card" data-test="canvas">Canvas 2D <b>Not tested</b></div><div class="card" data-test="javascript">JavaScript speed <b>Not tested</b></div><div class="card" data-test="gamepad">Gamepad API <b>Not tested</b></div><div class="card" data-test="keyboard">Keyboard events <b>Waiting for input</b></div><div class="card" data-test="mouse">Pointer / mouse events <b>Waiting for input</b></div><div class="card" data-test="audio">Web Audio <b>Not tested</b></div></div><div class="card"><b>Rendering benchmark</b><p class="muted">Draws animated shapes for 4 seconds and measures browser frame rate. This is a browser benchmark, not a direct GPU benchmark.</p><canvas id="diagCanvas" style="height:180px"></canvas><p id="diagFps" class="muted">Run tests to start.</p></div><button id="runDiag">Run capability tests</button> <button id="clearDiag">Clear results</button><p class="muted">Important: a webpage cannot unlock USB hardware, install native PS4 apps, or bypass browser restrictions. Some browser APIs may be deliberately hidden by the PS4 browser.</p>`],
 runner:['🟣','Neon Runner',`<div style="height:100%;display:flex;flex-direction:column;gap:9px"><div><h2 style="margin:0">Neon Runner</h2><span class="muted">Move with ← → / A D or the left stick. Avoid pink blocks.</span></div><div style="flex:1;min-height:180px"><canvas id="game"></canvas></div><div><b id="score">Score: 0</b> <button id="restart">Restart</button></div></div>`]
 };
 function toast(s){let t=$('#toast');t.textContent=s;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2300)}
@@ -63,6 +65,59 @@ if(id==='pad')pollPad(w);
 if(id==='web')w.querySelector('#searchWeb').onclick=()=>window.open('https://www.google.com','_blank');
 w.querySelectorAll('[data-launch]').forEach(b=>b.onclick=()=>launch(b.dataset.launch));
 if(id==='runner')runGame(w);
+if(id==='diagnostics')setupDiagnostics(w);
+}
+function setupDiagnostics(w){
+ const $w=q=>w.querySelector(q);
+ const ua=navigator.userAgent||'Not reported';
+ const mem=navigator.deviceMemory? navigator.deviceMemory+' GB (browser estimate)':'Not exposed';
+ const cores=navigator.hardwareConcurrency? navigator.hardwareConcurrency+' logical cores (browser estimate)':'Not exposed';
+ $w('#diagDevice').textContent='User agent: '+ua+' | Screen: '+screen.width+' × '+screen.height+' | Device memory: '+mem+' | CPU threads: '+cores;
+ const set=(name,status,detail)=>{let el=$w('[data-test="'+name+'"]');if(el)el.innerHTML=name.toUpperCase()+'<br><b>'+status+'</b>'+(detail?'<div class="muted">'+detail+'</div>':'')};
+ const c=$w('#diagCanvas'),ctx=c.getContext('2d');
+ function resize(){let r=c.getBoundingClientRect();c.width=Math.max(1,Math.floor(r.width*(devicePixelRatio||1)));c.height=Math.max(1,Math.floor(r.height*(devicePixelRatio||1)));ctx.setTransform(devicePixelRatio||1,0,0,devicePixelRatio||1,0,0)}
+ resize();
+ let pointerSeen=false,keySeen=false;
+ const onPointer=()=>{pointerSeen=true;set('mouse','Event received','The page received a pointer/mouse event.')};
+ const onKey=()=>{keySeen=true;set('keyboard','Event received','The page received a keyboard event.')};
+ window.addEventListener('pointermove',onPointer);window.addEventListener('mousemove',onPointer);window.addEventListener('keydown',onKey);
+ w._stop=()=>{window.removeEventListener('pointermove',onPointer);window.removeEventListener('mousemove',onPointer);window.removeEventListener('keydown',onKey)};
+ function basic(){
+  let gl1=null,gl2=null;
+  try{let a=document.createElement('canvas');gl1=a.getContext('webgl')||a.getContext('experimental-webgl');}catch(e){}
+  try{let b=document.createElement('canvas');gl2=b.getContext('webgl2');}catch(e){}
+  set('webgl1',gl1?'AVAILABLE':'NOT AVAILABLE',gl1?'WebGL context created successfully.':'This browser did not provide a WebGL 1 context.');
+  set('webgl2',gl2?'AVAILABLE':'NOT AVAILABLE',gl2?'WebGL 2 context created successfully.':'This browser did not provide a WebGL 2 context.');
+  set('wasm',typeof WebAssembly!=='undefined'?'AVAILABLE':'NOT AVAILABLE',typeof WebAssembly!=='undefined'?'WebAssembly API is present.':'WebAssembly is missing.');
+  try{let x=document.createElement('canvas').getContext('2d');set('canvas',x?'AVAILABLE':'NOT AVAILABLE',x?'2D canvas context created.':'Canvas 2D context unavailable.')}catch(e){set('canvas','ERROR',e.message)}
+  set('gamepad',typeof navigator.getGamepads==='function'?'API AVAILABLE':'API NOT AVAILABLE',typeof navigator.getGamepads==='function'?'Press a controller button, then run tests again to check connected pads.':'Gamepad API is not exposed.');
+  set('audio',typeof window.AudioContext==='function'||typeof window.webkitAudioContext==='function'?'API AVAILABLE':'NOT AVAILABLE','Audio API availability only; playback may require user interaction.');
+  set('keyboard',keySeen?'EVENT RECEIVED':'WAITING','Press a keyboard key while this window is open.');
+  set('mouse',pointerSeen?'EVENT RECEIVED':'WAITING','Move a physical mouse if supported. No event means the browser is not exposing it to this page.');
+ }
+ async function run(){
+  $w('#runDiag').disabled=true;basic();
+  const start=performance.now();let n=0;while(performance.now()-start<180){n++}
+  set('javascript','COMPLETED',n.toLocaleString()+' loop iterations in ~180 ms (rough comparison only).');
+  if(typeof navigator.gpu!=='undefined'){
+   try{let adapter=await navigator.gpu.requestAdapter();set('webgpu',adapter?'ADAPTER AVAILABLE':'API PRESENT, NO ADAPTER',adapter?'Browser returned a WebGPU adapter.':'API exists but no adapter was returned.')}
+   catch(e){set('webgpu','API PRESENT, REQUEST FAILED',String(e.message||e))}
+  }else set('webgpu','NOT AVAILABLE','navigator.gpu is not exposed in this browser.');
+  const g=$w('#diagFps');g.textContent='Rendering benchmark running…';
+  let frames=0,begin=0,done=false,rafId=0;
+  function draw(t){
+   if(!begin)begin=t;frames++;
+   let W=c.clientWidth,H=c.clientHeight,ratio=devicePixelRatio||1;
+   ctx.clearRect(0,0,W,H);ctx.fillStyle='#10203d';ctx.fillRect(0,0,W,H);
+   for(let i=0;i<48;i++){let x=(i*47+t*.045)%(W+30)-15,y=(i*31+Math.sin(t*.001+i)*24)%Math.max(1,H);ctx.fillStyle=i%2?'#37d9ff':'#9a75ff';ctx.fillRect(x,y,5+(i%5),5+(i%5))}
+   if(t-begin<4000&&!done)rafId=requestAnimationFrame(draw);else{done=true;let elapsed=(t-begin)/1000;let fps=elapsed>0?frames/elapsed:0;g.textContent='Average rendered frame rate: '+fps.toFixed(1)+' FPS over '+elapsed.toFixed(1)+' seconds · '+frames+' frames. Results depend on resolution, browser load and throttling.';$w('#runDiag').disabled=false}
+  }
+  rafId=requestAnimationFrame(draw);
+  w._stop=()=>{cancelAnimationFrame(rafId);window.removeEventListener('pointermove',onPointer);window.removeEventListener('mousemove',onPointer);window.removeEventListener('keydown',onKey)};
+ }
+ $w('#runDiag').onclick=run;
+ $w('#clearDiag').onclick=()=>{['webgl1','webgl2','webgpu','wasm','canvas','javascript','gamepad','audio'].forEach(k=>set(k,'NOT TESTED',''));set('keyboard','WAITING','Press a keyboard key.');set('mouse','WAITING','Move a physical mouse if supported.');$w('#diagFps').textContent='Run tests to start.'};
+ basic();
 }
 function pollPad(w){let e=w.querySelector('#padStatus');let tick=()=>{let p=[...(navigator.getGamepads?.()||[])].find(Boolean);e.textContent=p?p.id+' · '+p.buttons.length+' buttons · '+p.axes.length+' axes':'No gamepad reported. Press a controller button to wake it.'};tick();w._timer=setInterval(tick,500)}
 function runGame(w){let c=w.querySelector('#game'),ctx=c.getContext('2d'),score=0,x=.5,blocks=[],alive=true,last=0;function size(){let r=c.getBoundingClientRect();c.width=Math.max(1,r.width*devicePixelRatio);c.height=Math.max(1,r.height*devicePixelRatio);ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}size();let resize=()=>size();window.addEventListener('resize',resize);w._stop=()=>{alive=false;window.removeEventListener('resize',resize);cancelAnimationFrame(raf)};

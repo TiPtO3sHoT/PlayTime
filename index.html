@@ -112,6 +112,15 @@ body{background:#050817}#desk{display:none}
 @media(max-width:900px){.nd-stage{height:min(calc(100vh - 100px),800px);min-height:500px}.nd-avatar{height:100%!important;width:auto!important;max-width:96%}}
 @media(max-width:620px){.nd-stage{height:calc(100vh - 100px);min-height:480px}.nd-avatar{height:94%!important;max-width:98%}}
 @media(max-height:700px){.nd-stage{height:calc(100vh - 92px);min-height:0}.nd-avatar{height:98%!important}}
+
+/* Real-time 3D NOVA viewport */
+.nd-avatar{width:min(64%,520px)!important;height:96%!important;max-height:850px;aspect-ratio:auto!important;position:relative;overflow:visible}
+#nova3d{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#nova3d canvas{display:block;width:100%;height:100%;outline:none}
+.nd-avatar svg{display:none!important}
+#nova3d .nova3d-error{position:absolute;inset:40% 5% auto;text-align:center;color:#ffcedf;font-size:12px}
+@media(max-width:900px){.nd-avatar{width:76%!important;height:94%!important}}
+@media(max-width:620px){.nd-avatar{width:92%!important;height:94%!important}}
 </style></head>
 <body>
 
@@ -130,44 +139,7 @@ body{background:#050817}#desk{display:none}
   <div class="nd-topline"><span>PERSONAL COMMAND DECK</span><span class="nd-time" id="ndTime">--:--<small>LOCAL TIME</small></span></div>
   <div class="nd-stage"><div class="nd-planet"></div>
    <div class="nd-avatar" aria-label="NOVA avatar concept">
-    <svg viewBox="0 0 420 900" role="img" aria-label="Full-body feminine AI avatar, NOVA">
-<defs>
- <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5e2ff"/><stop offset=".3" stop-color="#bd8aff"/><stop offset=".68" stop-color="#6437a4"/><stop offset="1" stop-color="#171b45"/></linearGradient>
- <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe8e8"/><stop offset=".55" stop-color="#d49dbd"/><stop offset="1" stop-color="#855b9e"/></linearGradient>
- <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c69aff"/><stop offset=".38" stop-color="#39306f"/><stop offset="1" stop-color="#09172f"/></linearGradient>
- <linearGradient id="boot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a879ed"/><stop offset="1" stop-color="#10152e"/></linearGradient>
-</defs>
-<g id="novaCharacter">
- <ellipse cx="210" cy="858" rx="110" ry="17" fill="#9b61ff" opacity=".24"/>
- <!-- legs and boots -->
- <g class="nova-leg nova-leg-left"><path d="M164 493 Q145 610 153 755 L148 823 Q172 844 202 826 L211 752 Q220 620 218 500Z" fill="url(#suit)" stroke="#b58cff" stroke-width="3"/><path d="M151 790 L202 790 L207 831 Q183 851 143 833Z" fill="url(#boot)" stroke="#8eafff" stroke-width="3"/><path d="M151 829 Q173 843 205 829" fill="none" stroke="#5de3ff" stroke-width="4"/></g>
- <g class="nova-leg nova-leg-right"><path d="M218 500 Q214 620 222 752 L227 823 Q256 843 280 824 L272 750 Q279 610 254 493Z" fill="url(#suit)" stroke="#b58cff" stroke-width="3"/><path d="M226 790 L278 790 L287 833 Q257 851 224 831Z" fill="url(#boot)" stroke="#8eafff" stroke-width="3"/><path d="M225 829 Q253 843 285 829" fill="none" stroke="#5de3ff" stroke-width="4"/></g>
- <!-- arms -->
- <g class="nova-arm nova-arm-left"><path d="M151 302 Q105 323 91 410 L63 551 Q57 581 80 589 Q101 591 111 559 L150 435 L189 365Z" fill="url(#skin)" stroke="#d7a7ef" stroke-width="3"/><path d="M70 548 Q91 562 111 557 L101 590 Q78 603 61 579Z" fill="url(#suit)" stroke="#c18aff" stroke-width="3"/></g>
- <g class="nova-arm nova-arm-right"><path d="M268 302 Q315 323 329 410 L356 551 Q362 581 339 589 Q318 591 308 559 L269 435 L231 365Z" fill="url(#skin)" stroke="#d7a7ef" stroke-width="3"/><path d="M349 548 Q328 562 308 557 L318 590 Q341 603 358 579Z" fill="url(#suit)" stroke="#c18aff" stroke-width="3"/></g>
- <!-- torso -->
- <path d="M153 270 Q210 250 267 270 L300 465 Q270 514 210 520 Q150 514 120 465Z" fill="url(#suit)" stroke="#c49aff" stroke-width="4"/>
- <path d="M166 294 Q210 321 254 294 L245 443 Q210 470 175 443Z" fill="#211b4c" stroke="#79dfff" stroke-width="2"/>
- <path d="M150 467 Q210 495 270 467 L259 530 Q210 558 161 530Z" fill="url(#suit)" stroke="#b78aff" stroke-width="3"/>
- <path d="M174 303 Q210 322 246 303" fill="none" stroke="#e4c4ff" stroke-width="4"/>
- <path d="M128 411 Q210 439 292 411" fill="none" stroke="#60dfff" stroke-width="3" opacity=".8"/>
- <!-- neck -->
- <path d="M183 220 L181 282 Q210 305 239 282 L237 220Z" fill="url(#skin)"/>
- <!-- hair back -->
- <path class="nova-hair" d="M112 160 Q76 24 205 30 Q346 15 322 180 Q345 330 300 405 L278 275 L135 277 L111 399 Q68 292 112 160Z" fill="url(#hair)" stroke="#d4a9ff" stroke-width="4"/>
- <!-- face -->
- <g class="nova-face"><ellipse cx="210" cy="151" rx="88" ry="112" fill="url(#skin)" stroke="#ffe1ff" stroke-opacity=".7" stroke-width="2"/>
- <path d="M124 143 Q145 40 216 47 Q284 43 298 142 Q267 111 246 108 Q188 145 128 115Z" fill="url(#hair)"/>
- <path d="M139 157 Q160 143 181 157 M239 157 Q260 143 281 157" fill="none" stroke="#57386f" stroke-width="7" stroke-linecap="round"/>
- <g class="nova-eyes"><path d="M143 171 Q160 162 178 173 M242 173 Q260 162 277 171" fill="none" stroke="#241b48" stroke-width="5" stroke-linecap="round"/><ellipse cx="161" cy="174" rx="7" ry="5" fill="#fff"/><ellipse cx="259" cy="174" rx="7" ry="5" fill="#fff"/></g>
- <path d="M208 181 L200 210 Q210 217 220 210" fill="none" stroke="#9a5e91" stroke-width="3" stroke-linecap="round"/>
- <path d="M181 238 Q210 253 239 237 Q211 270 181 238Z" fill="#934d7d"/>
- </g>
- <!-- front locks -->
- <path class="nova-hair" d="M126 145 Q105 80 160 42 Q204 4 258 42 Q299 73 291 139 Q269 103 249 91 Q194 131 126 112Z" fill="url(#hair)"/>
- <path d="M119 112 Q82 194 124 284 M294 103 Q335 193 295 293" fill="none" stroke="#e0c0ff" stroke-width="10" stroke-linecap="round" opacity=".7"/>
- <g class="nova-particles" fill="#f0d5ff"><circle cx="94" cy="98" r="4"/><circle cx="318" cy="127" r="4"/><circle cx="91" cy="364" r="3"/><circle cx="334" cy="374" r="3"/><circle cx="138" cy="690" r="3"/><circle cx="284" cy="706" r="3"/><circle cx="211" cy="565" r="3"/></g>
-</g></svg>
+    <div id="nova3d" aria-label="Interactive real-time 3D NOVA avatar"></div>
    </div><div class="nd-caption">NOVA · YOUR PERSONAL AI COMPANION</div>
   </div>
  </section>
@@ -311,4 +283,52 @@ function gamepad(){let p=[...(navigator.getGamepads?.()||[])].find(Boolean);if(p
 let accent=localStorage.getItem('pt_accent');if(accent)document.documentElement.style.setProperty('--a',accent);
 toast('Welcome to PlayTime. Open Start to explore.');
 })();
-</script></body></html>
+</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
+(()=>{
+ const host=document.getElementById('nova3d'); if(!host)return;
+ try{
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,2.65,9.4);camera.lookAt(0,1.65,0);
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;host.appendChild(renderer.domElement);
+  scene.add(new THREE.HemisphereLight(0xd9d2ff,0x17112d,2.1));
+  const key=new THREE.DirectionalLight(0xffe4ff,3.2);key.position.set(-3,6,5);scene.add(key);
+  const rim=new THREE.PointLight(0x9b56ff,30,12);rim.position.set(2,3,1);scene.add(rim);
+  const cyan=new THREE.PointLight(0x3bdcff,18,10);cyan.position.set(-3,2,-2);scene.add(cyan);
+  const mat=(color,metalness=0,roughness=.45)=>new THREE.MeshStandardMaterial({color,metalness,roughness});
+  const skin=mat(0xe7b9c8,.05,.38), suit=mat(0x241747,.55,.28), purple=mat(0x8c55d8,.55,.25), trim=mat(0x69dfff,.65,.22), hair=mat(0x59318f,.45,.27), hairLight=mat(0xb98cff,.45,.25), boot=mat(0x17182f,.65,.3), white=mat(0xf1eaff,.1,.2), iris=mat(0x5b4aa5,.25,.2);
+  const root=new THREE.Group();scene.add(root);
+  function ell(parent,m,pos,scale){const o=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),m);o.position.set(...pos);o.scale.set(...scale);parent.add(o);return o}
+  function capsule(parent,m,a,b,r1,r2){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);const o=new THREE.Mesh(new THREE.CapsuleGeometry(r1,Math.max(.01,d.length()-r1*2),8,20),m);o.position.copy(A.add(B).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());parent.add(o);return o}
+  // Tall, head-to-toe body with articulated limb pivots.
+  const torso=new THREE.Group();torso.position.y=2.55;root.add(torso);
+  ell(torso,suit,[0,-.23,0],[.48,.72,.27]);ell(torso,purple,[0,.18,.01],[.43,.42,.28]);
+  ell(torso,trim,[0,-.02,.265],[.025,.43,.018]);ell(torso,suit,[0,-.82,0],[.38,.2,.25]);
+  ell(torso,skin,[0,.66,0],[.16,.23,.16]);
+  const head=new THREE.Group();head.position.set(0,.98,0);torso.add(head);
+  ell(head,skin,[0,.12,0],[.37,.48,.32]);
+  // Facial planes, eyes, brows, nose and lips.
+  for(const s of [-1,1]){ell(head,white,[s*.145,.17,.275],[.085,.045,.035]);ell(head,iris,[s*.145,.17,.307],[.036,.038,.016]);ell(head,mat(0x17142d),[s*.145,.17,.32],[.016,.026,.01]);capsule(head,hair,[s*.08,.26,.29],[s*.21,.29,.28],.018,.018)}
+  ell(head,skin,[0,.04,.31],[.035,.09,.035]);ell(head,mat(0xa94f79),[0,-.095,.29],[.105,.025,.025]);
+  // Voluminous purple hair cap and long locks.
+  ell(head,hair,[0,.42,-.015],[.4,.3,.35]);
+  for(let i=0;i<13;i++){const x=-.34+i*.057;capsule(head,i%3===0?hairLight:hair,[x,.38,-.02],[x*1.12,-.36-(i%4)*.08,-.03],.045,.045)}
+  capsule(head,hairLight,[-.29,.47,.05],[-.38,-.18,.02],.055,.055);capsule(head,hairLight,[.29,.47,.05],[.37,-.12,.02],.055,.055);
+  // Shoulder and arm pivots; sleeves, forearms and hands.
+  const arms=[];
+  for(const s of [-1,1]){const pivot=new THREE.Group();pivot.position.set(s*.53,.36,0);torso.add(pivot);ell(pivot,purple,[0,-.05,0],[.2,.22,.2]);capsule(pivot,suit,[0,-.12,0],[s*.08,-.55,0],.12,.12);capsule(pivot,skin,[s*.08,-.55,0],[s*.12,-.96,.02],.085,.085);ell(pivot,skin,[s*.12,-1.02,.03],[.09,.12,.07]);ell(pivot,trim,[s*.01,-.25,.02],[.145,.045,.14]);arms.push(pivot)}
+  // Hips, long legs, knee joints and boots.
+  const legs=[];
+  for(const s of [-1,1]){const hip=new THREE.Group();hip.position.set(s*.22,-.91,0);torso.add(hip);capsule(hip,suit,[0,0,0],[0,-.72,0],.19,.15);ell(hip,purple,[0,-.72,0],[.16,.17,.16]);capsule(hip,suit,[0,-.72,0],[0,-1.43,0],.135,.12);ell(hip,boot,[0,-1.5,.08],[.15,.22,.28]);ell(hip,trim,[0,-1.62,.16],[.13,.025,.19]);legs.push(hip)}
+  // A few luminous suit seams, not a chest orb.
+  capsule(torso,trim,[-.34,-.42,.17],[.34,-.42,.17],.012,.012);
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(1.05,48),new THREE.MeshBasicMaterial({color:0x8e5cff,transparent:true,opacity:.13}));floor.rotation.x=-Math.PI/2;floor.position.y=.02;root.add(floor);
+  const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(host);resize();
+  let x=0,z=0,drag=false,px=0,py=0,walk=0;host.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;host.setPointerCapture(e.pointerId)});host.addEventListener('pointermove',e=>{if(!drag)return;x=THREE.MathUtils.clamp(x+(e.clientX-px)*.009,-1.2,1.2);z=THREE.MathUtils.clamp(z+(e.clientY-py)*.006,-.5,.7);px=e.clientX;py=e.clientY});host.addEventListener('pointerup',()=>drag=false);host.addEventListener('pointercancel',()=>drag=false);
+  const keys=new Set();window.addEventListener('keydown',e=>{if(['w','a','s','d','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key.toLowerCase()))keys.add(e.key.toLowerCase())});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+  const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime(),dt=Math.min(clock.getDelta(),.04);let mx=0,mz=0;if(keys.has('a')||keys.has('arrowleft'))mx-=1;if(keys.has('d')||keys.has('arrowright'))mx+=1;if(keys.has('w')||keys.has('arrowup'))mz-=1;if(keys.has('s')||keys.has('arrowdown'))mz+=1;const moving=mx!==0||mz!==0;if(moving){const v=keys.has('shift')?2.4:1.35;x=THREE.MathUtils.clamp(x+mx*v*dt,-1.25,1.25);z=THREE.MathUtils.clamp(z+mz*v*dt,-.55,.65);walk+=dt*9;root.rotation.y=THREE.MathUtils.lerp(root.rotation.y,Math.atan2(mx,mz)+Math.PI,dt*5)}root.position.set(x,Math.abs(Math.sin(t*2))*.025,z);torso.rotation.z=Math.sin(t*1.2)*.018;head.rotation.y=Math.sin(t*.55)*.08;head.rotation.x=Math.sin(t*.8)*.025;arms.forEach((a,i)=>{a.rotation.x=moving?Math.sin(walk+(i?Math.PI:0))*.48:Math.sin(t*.8+i)*.035});legs.forEach((l,i)=>{l.rotation.x=moving?Math.sin(walk+(i?Math.PI:0))*.62:Math.sin(t*.8+i)*.012});renderer.render(scene,camera)}animate();
+ }catch(err){host.innerHTML='<div class="nova3d-error">3D graphics could not initialize in this browser. Try a WebGL-compatible browser or device.</div>';console.error(err)}
+})();
+</script>
+</body></html>
